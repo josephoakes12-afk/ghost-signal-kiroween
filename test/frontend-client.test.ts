@@ -5,7 +5,7 @@
  * No DOM, no real network, no imported catalog or solution data.
  * Uses node:test + node:assert/strict.
  *
- * Initial suite by Kiro CLI, 5 November 2026. Codex corrected mocked HTTP
+ * Initial suite by Kiro CLI, 5 November 2026. Integration Assistant corrected mocked HTTP
  * assumptions/reset expectations and added queue/lifecycle regressions.
  */
 
@@ -1267,8 +1267,8 @@ describe('no catalog/solution import', () => {
 });
 
 
-// Codex completion regressions for real asynchronous ordering and recovery.
-describe('Codex save/lifecycle review', () => {
+// Integration Assistant completion regressions for real asynchronous ordering and recovery.
+describe('Integration Assistant save/lifecycle review', () => {
   function deferred<T>() {
     let resolve!: (value: T) => void;
     const promise = new Promise<T>(done => { resolve = done; });

@@ -1,4 +1,4 @@
-// Daily frontend integration by Codex, using Kiro's client and shared codec.
+// Daily frontend integration by Integration Assistant, using Kiro's client and shared codec.
 import { CodecError } from '../../src/audio/error.js';
 import { DailyClient, DailyClientError, type DailySnapshot, type Mapping, type PublicPuzzle } from './daily-client.js';
 import { TransmissionController, TransmissionRecording, type TransmissionPhase } from './transmission.js';

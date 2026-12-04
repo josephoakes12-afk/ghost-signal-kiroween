@@ -1,4 +1,4 @@
-// Codex-authored wordmark introduction for the approved spectral design.
+// Integration Assistant-authored wordmark introduction for the approved spectral design.
 // The receiver owns audio recovery; this controller introduces then retires the brand.
 export interface ArrivalElements { brand: HTMLElement; stage: HTMLElement; caption: HTMLElement }
 export interface ArrivalOptions { reducedMotion?: boolean; signal?: AbortSignal }

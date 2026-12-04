@@ -3,7 +3,7 @@
  *
  * Browser-side API client for the daily puzzle and progress API.
  * No DOM references; pure TypeScript with injected fetch.
- * Initial implementation by Kiro CLI, 5 November 2026; Codex completed queue,
+ * Initial implementation by Kiro CLI, 5 November 2026; Integration Assistant completed queue,
  * conflict/lifecycle review and verification after Kiro reached a 429 limit.
  *
  * Contract:

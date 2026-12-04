@@ -1,5 +1,5 @@
 // Ghost Signal practice receiver. Initially implemented in Kiro;
-// Codex integration review added stable keyboard focus, bounded audio URLs,
+// Integration Assistant integration review added stable keyboard focus, bounded audio URLs,
 // reset-safe async handling and the shared codec imports.
 import { decode } from '../../src/audio/decoder.js';
 import { CodecError } from '../../src/audio/error.js';

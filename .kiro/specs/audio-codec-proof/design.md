@@ -3,7 +3,7 @@
 **Spec phase: DESIGN — approved with corrections on 3 November 2026.**
 
 Written in Kiro on 3 November 2026. Reviewed and corrected the same day by
-the project coordinator (Codex, acting on Joseph's authorized instructions).
+the project coordinator (Integration Assistant, acting on Joseph's authorized instructions).
 Corrections applied: (1) arithmetic corrected throughout — 2124 bits, 21.24 s,
 1 019 520 samples, 2 039 084 bytes; (2) separate encoder-max and
 decoder-accept byte limits with explicit metadata allowance, bounds enforced in
@@ -670,7 +670,7 @@ The format document (to be written alongside the code) will contain:
 
 ## 10. Design review record
 
-**Reviewed 3 November 2026 by project coordinator (Codex, acting on Joseph's
+**Reviewed 3 November 2026 by project coordinator (Integration Assistant, acting on Joseph's
 authorized instructions).** D1–D3 resolved. All nine corrections applied.
 No further design questions require input before tasks are written.
 

@@ -6,9 +6,9 @@
  * functions used by the root API layer.
  *
  * Initial implementation authored by Kiro CLI V2, 3 November 2026.
- * Codex review tightened UTC date handling, chronology and public not-found errors.
- * Codex reviewed clues and authored the winter/Kiroween schedule on 9 November.
- * Codex authored the winter/festive schedule on 11 November; 3–12 November
+ * Integration Assistant review tightened UTC date handling, chronology and public not-found errors.
+ * Integration Assistant reviewed clues and authored the winter/Kiroween schedule on 9 November.
+ * Integration Assistant authored the winter/festive schedule on 11 November; 3–12 November
  * definitions remain unchanged, including every clue, alphabet and starter.
  * Published 3–9 November mechanics are unchanged; their clues are clearer.
  * Editorial/automated review is not human playtesting or a fairness guarantee.

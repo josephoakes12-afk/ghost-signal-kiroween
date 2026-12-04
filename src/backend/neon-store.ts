@@ -1,4 +1,4 @@
-// Hosted Postgres persistence implemented by Codex. No local-file fallback.
+// Hosted Postgres persistence implemented by Integration Assistant. No local-file fallback.
 import { createHash, randomBytes } from 'node:crypto';
 import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
 import type { ProgressRepository, SessionRecord } from './repository.js';

@@ -1,6 +1,6 @@
 # Tasks: audio-codec-proof
 
-**Spec phase: ACCEPTED — reviewed by Codex, 3 November 2026.**
+**Spec phase: ACCEPTED — reviewed by Integration Assistant, 3 November 2026.**
 
 Corrections applied before implementation:
 1. Tone confidence formula corrected: `dominance = 2*max(binPower0,binPower1)/(N*sumSq)`;
@@ -305,7 +305,7 @@ a recorded actual result.
 
 - [x] Files created, commands run (with actual outputs or "not run yet")
 - [x] Actual pass/fail for each test
-- [x] Kiro vs Codex attribution
+- [x] Kiro vs Integration Assistant attribution
 - [x] No session transcripts, account IDs or machine paths
 
 ---
@@ -318,4 +318,4 @@ test before marking the proof complete.
 
 ---
 
-*Acceptance closed by Codex after Kiro implementation and Codex test/fixture cleanup: 76 tests passed; independent CRC and source-fixture determinism verified. See docs/kiro-dev-notes.md for actual attribution. No deployment or game completion is claimed.*
+*Acceptance closed by Integration Assistant after Kiro implementation and Integration Assistant test/fixture cleanup: 76 tests passed; independent CRC and source-fixture determinism verified. See docs/kiro-dev-notes.md for actual attribution. No deployment or game completion is claimed.*

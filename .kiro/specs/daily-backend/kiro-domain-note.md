@@ -1,6 +1,6 @@
 # Daily backend – domain layer development note
 
-**Attribution: Kiro CLI V2 initial implementation; Codex review corrections recorded below**
+**Attribution: Kiro CLI V2 initial implementation; Integration Assistant review corrections recorded below**
 **Session date: 3 November 2026**
 **Status: initial Kiro implementation passed 133 tests; reviewed domain now passes 145 tests.**
 
@@ -15,7 +15,7 @@ handlers, database, authentication, or UI were touched.  The files written are:
 - `src/backend/progress.ts`
 - `test/backend-domain.test.ts`
 
-`src/backend/types.ts` was read-only; it was prepared by Codex prior to this session and not
+`src/backend/types.ts` was read-only; it was prepared by Integration Assistant prior to this session and not
 modified here.
 
 ---
@@ -147,9 +147,9 @@ this session; it was preserved and not modified.
 
 ---
 
-## Codex review and verification, 3 November 2026
+## Integration Assistant review and verification, 3 November 2026
 
-This addendum and the following corrections were made by **Codex**, after the Kiro
+This addendum and the following corrections were made by **Integration Assistant**, after the Kiro
 CLI V2 run finished successfully. They are not attributed to Kiro.
 
 - Added full-snapshot enforcement: saves require every present cipher letter,

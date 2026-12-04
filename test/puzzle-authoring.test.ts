@@ -1,4 +1,4 @@
-// Codex CLI acceptance checks for the Kiro-authored offline authoring report.
+// Integration Assistant CLI acceptance checks for the Kiro-authored offline authoring report.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';

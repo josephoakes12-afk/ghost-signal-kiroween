@@ -1,4 +1,4 @@
-// Local and hosted daily API, implemented by Codex. No static UI/file serving.
+// Local and hosted daily API, implemented by Integration Assistant. No static UI/file serving.
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { AudioResponseCache, audioEncoding } from './audio-response.js';

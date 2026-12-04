@@ -3,7 +3,7 @@
 **Spec phase: REQUIREMENTS — approved; second-round design corrections incorporated 3 November 2026.**
 
 Originally prepared in Kiro on 3 November 2026. Reviewed and corrected the
-same day (first round) by the project coordinator (Codex, acting on Joseph's
+same day (first round) by the project coordinator (Integration Assistant, acting on Joseph's
 authorized instructions). A second round of design-review corrections was
 applied the same day, updating requirements as needed: (i) `INVALID_PAYLOAD`
 error code added (REQ-DEC-12 / REQ-NFR-07); (ii) `MAX_ACCEPTED_WAV_BYTES`
@@ -400,7 +400,7 @@ constants) before reading file content.
 
 ## 8. Review record
 
-**First review — 3 November 2026, project coordinator (Codex, acting on
+**First review — 3 November 2026, project coordinator (Integration Assistant, acting on
 Joseph's authorized instructions).** All six draft open questions resolved
 as corrections; no further questions required Joseph's input before design.
 
@@ -417,7 +417,7 @@ as corrections; no further questions required Joseph's input before design.
 | Source layout | `src/audio/` for core, `scripts/` for CLI/wrappers |
 | Test runner | `node:test` |
 
-**Second review — 3 November 2026, project coordinator (Codex, acting on
+**Second review — 3 November 2026, project coordinator (Integration Assistant, acting on
 Joseph's authorized instructions).** Nine targeted design corrections applied;
 requirements updated where needed.
 

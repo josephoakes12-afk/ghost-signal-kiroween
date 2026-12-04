@@ -1,15 +1,15 @@
 # Kiro CLI Review Note — Winter Puzzle Schedule (10–20 November)
 
-**Reviewer:** Kiro CLI V2 — revised after Codex factual feedback  
+**Reviewer:** Kiro CLI V2 — revised after Integration Assistant factual feedback  
 **Date:** 9 November 2026  
 **Scope:** Bounded engineering and content review for extending the Ghost Signal daily
-puzzle schedule from 10 November through 20 November. Root/Codex selects and implements
+puzzle schedule from 10 November through 20 November. Root/Integration Assistant selects and implements
 the actual content. This note contains no production code changes, no executed tests, and
 no deployment actions. All acceptance checks listed here are **unexecuted review
 recommendations**.
 
-**Codex editorial review:** the proposed phrases below remain suggestions, not checked
-catalog entries. Codex removed Kiro's inaccurate approximate phrase character counts
+**Integration Assistant editorial review:** the proposed phrases below remain suggestions, not checked
+catalog entries. Integration Assistant removed Kiro's inaccurate approximate phrase character counts
 after this review; use the actual authoring report/codec to measure selected content.
 
 ---
@@ -128,7 +128,7 @@ These are authoring requirements, not editorial preferences.
   (including spaces) keeps reception comfortably under 6 seconds, well within the 21.24 s
   maximum. **Unexecuted recommendation:** encode each new puzzle's ciphertext, decode
   the actual WAV samples and confirm ciphertext equality, duration and byte count before
-  committing. (Codex clarified this wording: audio recovery produces ciphertext.)
+  committing. (Integration Assistant clarified this wording: audio recovery produces ciphertext.)
 
 ---
 
@@ -199,7 +199,7 @@ should describe context and support deduction, not ask a question with a factual
 
 ## 9. Proposed winter/haunted-station phrases
 
-The following are original suggestions for Root/Codex to consider. Root selects final
+The following are original suggestions for Root/Integration Assistant to consider. Root selects final
 content, chooses the alphabet, maps starter letters through the chosen alphabet to get
 the correct cipher keys, and implements finished entries. None of these phrases is
 currently in the catalog. None has been playtested. Starter suggestions name plaintext
@@ -235,6 +235,6 @@ before encoding — do not rely on approximations.
 ---
 
 *This review note was written by Kiro CLI V2 on 9 November 2026 as a bounded review
-contribution, and revised after Codex factual feedback on the same date. No production
+contribution, and revised after Integration Assistant factual feedback on the same date. No production
 code, test files, configuration or Git state were modified. No tests were executed. No
-deployment was performed. Content selection and implementation remain with Root/Codex.*
+deployment was performed. Content selection and implementation remain with Root/Integration Assistant.*

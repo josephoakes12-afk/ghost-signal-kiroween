@@ -1,4 +1,4 @@
-// Codex-authored presentation of a server-confirmed solve. The caller supplies
+// Integration Assistant-authored presentation of a server-confirmed solve. The caller supplies
 // authoritative plaintext; this controller never solves or looks up a puzzle.
 import { readTransmission, sampleWaveformPath, type TransmissionRecording } from './transmission.js';
 import { isTouchHeightResize } from './motion-preference.js';

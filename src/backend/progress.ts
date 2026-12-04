@@ -7,7 +7,7 @@
  * produces new immutable Progress values.
  *
  * Initial implementation authored by Kiro CLI V2, 3 November 2026.
- * Codex review tightened full snapshots, typed validation and revision ownership.
+ * Integration Assistant review tightened full snapshots, typed validation and revision ownership.
  */
 
 import { ApiError, type Mapping, type Progress, type PuzzleDefinition, type GuessInput, type ActivityInput, type TimingProgress } from './types.js';

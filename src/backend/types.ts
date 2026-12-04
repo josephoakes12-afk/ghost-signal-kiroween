@@ -1,4 +1,4 @@
-// Backend contract prepared by Codex. Kept separate from the practice UI.
+// Backend contract prepared by Integration Assistant. Kept separate from the practice UI.
 export type Mapping = Record<string, string>;
 
 export interface PuzzleDefinition {

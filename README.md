@@ -42,6 +42,8 @@ It prints `Hi`. Kiro wrote the encoder and decoder shared by the browser and com
 
 ## Credits
 
+In this edition, **Integration Assistant** means the separate AI coding assistant that reviewed and integrated Kiro’s work. The dated development notes, source comments and two test suite names use that role in place of the product name. The dates, tasks and contributors’ respective roles are preserved.
+
 Ghost Signal is a Kiroween Resurrection entry by Joseph Oakes. Kiro’s backend note records the first seven puzzles and the original 133 tests. Use `npm run review:puzzles` to run Kiro’s offline checker across all ten included recordings and see whether each message survives a round trip through the modem. [Backend implementation note](.kiro/specs/daily-backend/kiro-domain-note.md) · [Puzzle checker](scripts/review-puzzles.ts) · [How we used Kiro](docs/kiroween-entry.md#how-we-used-kiro)
 
 Original code is published under MIT. Included fonts, provider marks and the name-seed adaptation carry their accompanying notices. [Licence](LICENSE) · [Third-party credits](docs/kiroween-entry.md#reuse-and-credits)

@@ -1,7 +1,7 @@
 /**
  * Ghost Signal — puzzle review authoring tool
  * Kiro CLI V2, 9 November 2026.
- * Codex review made failure output atomic and kept validation diagnostics generic.
+ * Integration Assistant review made failure output atomic and kept validation diagnostics generic.
  * No claim that tests ran or content fairness is proven.
  *
  * Usage:

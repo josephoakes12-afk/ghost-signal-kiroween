@@ -1,4 +1,4 @@
-// Codex-authored transmission presentation. The shared Kiro codec remains the
+// Integration Assistant-authored transmission presentation. The shared Kiro codec remains the
 // source of truth; neither the motion nor the sound looks up a stored message.
 import { SAMPLE_RATE } from '../../src/audio/constants.js';
 import { decode } from '../../src/audio/decoder.js';

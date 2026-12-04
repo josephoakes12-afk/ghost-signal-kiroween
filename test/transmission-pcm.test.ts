@@ -1,4 +1,4 @@
-// Codex-authored checks of the production motion controller's sample boundary.
+// Integration Assistant-authored checks of the production motion controller's sample boundary.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { encode } from '../src/audio/encoder.js';

@@ -1,4 +1,4 @@
-// SQLite persistence implemented by Codex; no browser or in-memory fallback state.
+// SQLite persistence implemented by Integration Assistant; no browser or in-memory fallback state.
 import { createHash, randomBytes } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';

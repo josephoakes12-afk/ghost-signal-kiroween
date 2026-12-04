@@ -2,13 +2,13 @@
 
 **Date:** 5 November 2026  
 **Author:** Kiro CLI (review only)  
-**Status:** Bounded review of a Codex-planned design. No implementation, no executed test evidence, no production change, no deployment.
+**Status:** Bounded review of a design planned by the Integration Assistant. No implementation, no executed test evidence, no production change, no deployment.
 
-This note records observations from reading `docs/frontend-flow.md`, `web/src/main.ts`, `web/src/transmission.ts`, and `work/ghost-signal-spectral.fragment.html`. It is structured engineering input for an implementation owner (Codex or another agent). It does not claim any code was written, any test ran, or any live system was changed.
+This note records observations from reading `docs/frontend-flow.md`, `web/src/main.ts`, `web/src/transmission.ts`, and `work/ghost-signal-spectral.fragment.html`. It is structured engineering input for an implementation owner (Integration Assistant or another agent). It does not claim any code was written, any test ran, or any live system was changed.
 
-## Codex review qualifications — 5 November 2026
+## Integration Assistant review qualifications — 5 November 2026
 
-The Kiro review below is preserved as written. **Codex added this section after checking its claims against the current source and Joseph's approved brief.** It is review input, not an authoritative implementation specification. In particular:
+This edition uses the contributor labels described in the README. **Integration Assistant added this section after checking its claims against the current source and Joseph's approved brief.** It is review input, not an authoritative implementation specification. In particular:
 
 - Joseph explicitly approved **automatic entry**. References below to preserving an explicit Receive-button trigger or discarding automatic entry are superseded by that instruction. A saved attempt should still resume directly; Replay opening must preserve mappings, undo context, hint locks, solved state and elapsed time.
 - `TransmissionController.cancel()` does **not** clear `readyData`; `receive()` resets it and `dispose()` clears it. The existing `replay()` is audio-only. The new Replay opening requires a separate presentation path without resetting the saved attempt or calling the new-attempt save path.
@@ -154,12 +154,12 @@ These are concrete checks that should pass before the arrival is considered inte
 
 | Area | Recommended owner |
 |---|---|
-| Wordmark CSS variables and spectral/broadcast font switch | Codex (static CSS, no codec dependency) |
-| Brand dock animation (entrance → header) | Codex, using `main.ts` `phase()` callback and the existing `reduced` MediaQueryList from the controller |
+| Wordmark CSS variables and spectral/broadcast font switch | Integration Assistant (static CSS, no codec dependency) |
+| Brand dock animation (entrance → header) | Integration Assistant, using `main.ts` `phase()` callback and the existing `reduced` MediaQueryList from the controller |
 | `TransmissionController` receive/glyph/settle sequence | Preserve as-is; do not modify for this integration |
-| Waveform SVG viewBox confirmation | Codex (read `web/index.html` and confirm against `sampleWaveformPath` defaults) |
-| `aria-pressed` on sound toggle | Codex (small gap in `main.ts`) |
-| Stripping `openai`, `Tweak`, ROT-13, `__CODEC_BUNDLE__`, `__WAV_BASE64__` | Codex (straightforward removal, no logic change) |
+| Waveform SVG viewBox confirmation | Integration Assistant (read `web/index.html` and confirm against `sampleWaveformPath` defaults) |
+| `aria-pressed` on sound toggle | Integration Assistant (small gap in `main.ts`) |
+| Stripping `openai`, `Tweak`, ROT-13, `__CODEC_BUNDLE__`, `__WAV_BASE64__` | Integration Assistant (straightforward removal, no logic change) |
 | `AcceptanceCriteria` test execution | Production implementation owner; no test evidence was gathered in this review |
 
 ---
@@ -172,4 +172,4 @@ These are concrete checks that should pass before the arrival is considered inte
 
 ---
 
-*This note was written by Kiro CLI as a review of a Codex-planned design. No tests were executed, no files were modified beyond this note, and no production or hosted system was changed. The code observations reference line numbers approximately based on the read text; they should be confirmed by the implementation owner against the current source.*
+*This note was written by Kiro CLI as a review of a design planned by the Integration Assistant. No tests were executed, no files were modified beyond this note, and no production or hosted system was changed. The code observations reference line numbers approximately based on the read text; they should be confirmed by the implementation owner against the current source.*

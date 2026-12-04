@@ -9,7 +9,7 @@
  * resetProgress, and non-mutation of inputs.
  *
  * Initial suite authored by Kiro CLI V2, 3 November 2026.
- * Codex added the contract-review regressions at the end of this file.
+ * Integration Assistant added the contract-review regressions at the end of this file.
  */
 
 import assert from 'node:assert/strict';
@@ -1008,9 +1008,9 @@ describe('seed PUZZLES integration', () => {
 });
 
 
-// Codex review regressions: complete snapshots, server-owned revisions, strict
+// Integration Assistant review regressions: complete snapshots, server-owned revisions, strict
 // unknown-input handling and canonical UTC dates outside Date.UTC's 1900 shortcut.
-describe('Codex backend contract review', () => {
+describe('Integration Assistant backend contract review', () => {
   it('rejects out-of-order dates even when puzzle numbers ascend', () => {
     const later = makePuzzle({ id: '2026-11-04', number: 1 });
     const earlier = makePuzzle({ id: '2026-11-03', number: 2 });
