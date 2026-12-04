@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="720" viewBox="0 0 640 720">
+  <defs>
+    <linearGradient id="hut-side" x1="150" y1="329" x2="286" y2="565" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#958069" />
+      <stop offset=".52" stop-color="#78694f" />
+      <stop offset="1" stop-color="#605d49" />
+    </linearGradient>
+    <linearGradient id="hut-front" x1="294" y1="327" x2="495" y2="589" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b09367" />
+      <stop offset=".55" stop-color="#99794f" />
+      <stop offset="1" stop-color="#796244" />
+    </linearGradient>
+    <radialGradient id="hut-log-end" cx="34%" cy="29%" r="78%">
+      <stop stop-color="#ccb18a" />
+      <stop offset=".58" stop-color="#ad8e63" />
+      <stop offset="1" stop-color="#806b4e" />
+    </radialGradient>
+    <linearGradient id="hut-roof" x1="155" y1="150" x2="280" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#728575" />
+      <stop offset=".44" stop-color="#566e5c" />
+      <stop offset="1" stop-color="#3e574c" />
+    </linearGradient>
+    <linearGradient id="hut-fascia" x1="382" y1="145" x2="505" y2="416" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a1ad91" />
+      <stop offset=".45" stop-color="#849275" />
+      <stop offset="1" stop-color="#5d745e" />
+    </linearGradient>
+    <linearGradient id="hut-snow" x1="15%" y1="0" x2="65%" y2="100%">
+      <stop stop-color="#fffdf1" />
+      <stop offset=".45" stop-color="#edf1e5" />
+      <stop offset="1" stop-color="#c5d6d0" />
+    </linearGradient>
+    <linearGradient id="hut-door" x1="344" y1="416" x2="431" y2="586" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c5a574" />
+      <stop offset=".48" stop-color="#b3925f" />
+      <stop offset="1" stop-color="#896d45" />
+    </linearGradient>
+    <linearGradient id="hut-frame" x1="335" y1="408" x2="438" y2="588" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8a7955" />
+      <stop offset="1" stop-color="#4a5140" />
+    </linearGradient>
+    <radialGradient id="hut-glass" cx="37%" cy="28%" r="82%">
+      <stop stop-color="#fff1bf" />
+      <stop offset=".5" stop-color="#e9c47b" />
+      <stop offset="1" stop-color="#bc914f" />
+    </radialGradient>
+    <linearGradient id="hut-pine" x1="15%" y1="0" x2="65%" y2="100%">
+      <stop stop-color="#8ba17a" />
+      <stop offset=".45" stop-color="#617f58" />
+      <stop offset="1" stop-color="#365b45" />
+    </linearGradient>
+    <linearGradient id="hut-ribbon" x1="0" y1="0" x2="80%" y2="100%">
+      <stop stop-color="#c19387" />
+      <stop offset=".5" stop-color="#ab796a" />
+      <stop offset="1" stop-color="#80564d" />
+    </linearGradient>
+    <radialGradient id="hut-bulb" cx="35%" cy="25%" r="80%">
+      <stop stop-color="#fff0b7" />
+      <stop offset=".5" stop-color="#edcc85" />
+      <stop offset="1" stop-color="#c89f58" />
+    </radialGradient>
+    <linearGradient id="hut-star" x1="0" y1="0" x2="70%" y2="100%">
+      <stop stop-color="#fff0b7" />
+      <stop offset=".5" stop-color="#e5c17b" />
+      <stop offset="1" stop-color="#b99054" />
+    </linearGradient>
+    <linearGradient id="hut-step" x1="0" y1="0" x2="35%" y2="100%">
+      <stop stop-color="#c2ab87" />
+      <stop offset="1" stop-color="#8e805f" />
+    </linearGradient>
+    <clipPath id="hut-front-clip">
+      <path d="M288 319 385 183 494 352 494 574 288 601Z" />
+    </clipPath>
+    <clipPath id="hut-roof-clip">
+      <path d="M91 381 309 122Q332 94 356 108C369 78 388 68 397 86Q416 117 386 139L251 420Z" />
+    </clipPath>
+  </defs>
+  <ellipse cx="423" cy="655" rx="106" ry="5" fill="#31473f" opacity=".18" />
+  <g id="structure">
+    <path d="M150 365 282 329 291 573 163 544Z" fill="url(#hut-side)" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M158 383 282 352" fill="none" stroke="#55533f" stroke-width="4.1" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M158 417 282 392" fill="none" stroke="#55533f" stroke-width="4.1" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M158 451 282 432" fill="none" stroke="#55533f" stroke-width="4.1" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M158 485 282 472" fill="none" stroke="#55533f" stroke-width="4.1" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M158 519 282 512" fill="none" stroke="#55533f" stroke-width="4.1" stroke-linejoin="round" stroke-linecap="round" />
+    <ellipse cx="280" cy="355" rx="20" ry="20" fill="url(#hut-log-end)" stroke="#2d3932" stroke-width="2.6" />
+    <g fill="none" stroke="#826b47" stroke-width="1.1" opacity=".68">
+      <ellipse cx="280" cy="355" rx="13.2" ry="12" />
+      <ellipse cx="280" cy="355" rx="6.5" ry="6" />
+      <path d="M276 338q8 3 12 10" stroke="#ead3ab" opacity=".55" />
+    </g>
+    <ellipse cx="280.6" cy="396" rx="20" ry="20" fill="url(#hut-log-end)" stroke="#2d3932" stroke-width="2.6" />
+    <g fill="none" stroke="#826b47" stroke-width="1.1" opacity=".68">
+      <ellipse cx="280.6" cy="396" rx="13.2" ry="12" />
+      <ellipse cx="280.6" cy="396" rx="6.5" ry="6" />
+      <path d="M276.6 379q8 3 12 10" stroke="#ead3ab" opacity=".55" />
+    </g>
+    <ellipse cx="281.2" cy="437" rx="20" ry="20" fill="url(#hut-log-end)" stroke="#2d3932" stroke-width="2.6" />
+    <g fill="none" stroke="#826b47" stroke-width="1.1" opacity=".68">
+      <ellipse cx="281.2" cy="437" rx="13.2" ry="12" />
+      <ellipse cx="281.2" cy="437" rx="6.5" ry="6" />
+      <path d="M277.2 420q8 3 12 10" stroke="#ead3ab" opacity=".55" />
+    </g>
+    <ellipse cx="281.8" cy="478" rx="20" ry="20" fill="url(#hut-log-end)" stroke="#2d3932" stroke-width="2.6" />
+    <g fill="none" stroke="#826b47" stroke-width="1.1" opacity=".68">
+      <ellipse cx="281.8" cy="478" rx="13.2" ry="12" />
+      <ellipse cx="281.8" cy="478" rx="6.5" ry="6" />
+      <path d="M277.8 461q8 3 12 10" stroke="#ead3ab" opacity=".55" />
+    </g>
+    <ellipse cx="282.4" cy="519" rx="20" ry="20" fill="url(#hut-log-end)" stroke="#2d3932" stroke-width="2.6" />
+    <g fill="none" stroke="#826b47" stroke-width="1.1" opacity=".68">
+      <ellipse cx="282.4" cy="519" rx="13.2" ry="12" />
+      <ellipse cx="282.4" cy="519" rx="6.5" ry="6" />
+      <path d="M278.4 502q8 3 12 10" stroke="#ead3ab" opacity=".55" />
+    </g>
+    <path d="M288 319 385 183 494 352 494 574 288 601Z" fill="url(#hut-front)" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M329 262V594" fill="none" stroke="#715f46" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M374 248V588" fill="none" stroke="#715f46" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M419 234V582" fill="none" stroke="#715f46" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M277 586 491 567 510 585 294 610Z" fill="url(#hut-step)" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M294 610 510 585 510 601 294 627Z" fill="#665d48" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M291 626 509 600 535 617 315 647Z" fill="url(#hut-step)" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M315 647 535 617 535 633 315 662Z" fill="#70694f" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <g fill="none" stroke-linecap="round">
+      <path d="M158 380 280 349M159 414 281 389M160 448 281 429M161 482 282 469M162 516 282 509" stroke="#c7b08a" stroke-width="1.1" opacity=".42" />
+      <g clip-path="url(#hut-front-clip)" stroke="#d4b58a" stroke-width="1.1" opacity=".28">
+        <path d="M305 354q7 29 1 56t2 58m9-137q-5 44 0 77t-2 36M342 345q-3 23 1 37m108-62q-6 33 0 58t-2 37m27-32q-5 47 1 79t-2 60M315 478q-6 34 0 62m136-51q4 35-1 65" />
+      </g>
+      <path d="M295 607 505 584M316 643 529 616" stroke="#dfcba4" stroke-width="1.3" opacity=".6" />
+    </g>
+  </g>
+  <g id="roof">
+    <path d="M91 381 309 122Q332 94 356 108C369 78 388 68 397 86Q416 117 386 139L251 420Z" fill="url(#hut-roof)" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M135 389 337 143M171 400 357 161M210 411 374 181" fill="none" stroke="#394f43" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M156 304 285 337M201 249 319 279M246 195 350 228" fill="none" stroke="#394f43" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M386 139Q385 163 402 190L538 383Q546 393 534 402L500 419 386 236 278 421 251 420Z" fill="url(#hut-fascia)" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M392 187 515 393" fill="none" stroke="#a0a58c" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M183 265 181 207 212 202 220 230 219 266Z" fill="#697267" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M174 204 213 196 222 207 182 216Z" fill="#8f9881" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <g clip-path="url(#hut-roof-clip)" fill="none" stroke-linecap="round">
+      <path d="M140 386 338 146M175 396 357 164M215 406 373 184M161 302 285 333M205 247 320 275M250 193 349 224" stroke="#b2bea2" stroke-width="1" opacity=".25" />
+      <path d="M207 306q13-12 22-25m30-43 15-17m-66 131 18-25m67-74 12-16" stroke="#233f34" stroke-width="1" opacity=".33" />
+    </g>
+    <g fill="none" stroke="#aab49c" stroke-width="1.2" opacity=".6">
+      <path d="M187 221 216 217M186 240l32-3M198 219v18M208 238v23" />
+    </g>
+  </g>
+  <g id="openings">
+    <circle cx="388" cy="307" r="34" fill="#64563d" stroke="#2d3932" stroke-width="2.6" />
+    <circle cx="388" cy="307" r="25" fill="url(#hut-glass)" stroke="#c1ab7b" stroke-width="3.2" />
+    <path d="M388 282V332M364 307H413" fill="none" stroke="#716746" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M333 592V433Q333 404 369 401L417 398Q440 401 440 427V580Z" fill="url(#hut-frame)" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M344 589V436Q344 418 368 415L416 412Q428 414 428 431V581Z" fill="url(#hut-door)" stroke="#2d3932" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M358 469V439Q358 430 369 429L405 426Q416 426 416 438V464Z" fill="url(#hut-glass)" stroke="#80704b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M386 430V465" fill="none" stroke="#aa8b55" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M370 586V492M404 581V487" fill="none" stroke="#927446" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M430 478H414M430 552H413" fill="none" stroke="#48553c" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="356" cy="510" r="5" fill="url(#hut-glass)" stroke="#696443" stroke-width="1.8" />
+    <g fill="none" stroke-linecap="round">
+      <path d="M369 295q5-9 13-10m-14 17 2-4M365 437q0-3 5-3l10-1m18-1 7-1" stroke="#fff8d7" stroke-width="1.7" opacity=".7" />
+      <path d="M348 580V439q0-18 22-19l43-3" stroke="#e1c697" stroke-width="1.2" opacity=".48" />
+      <path d="M351 483q4 26 0 48t1 35m7-65q-2 19 0 38m55-60q-3 31 0 53m7-59q-2 42 0 70" stroke="#6f603e" stroke-width="1" opacity=".45" />
+      <path d="M416 476h12m-12 74h12" stroke="#a5ac86" stroke-width="1" opacity=".65" />
+    </g>
+  </g>
+  <g id="snow">
+    <path d="M92 376 309 117Q330 91 354 103Q371 65 391 75Q404 79 405 93Q396 89 390 98Q382 117 363 123Q340 112 324 131L113 389Q99 398 90 390Q85 384 92 376Z" fill="url(#hut-snow)" stroke="#c4d3c9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M402 188 539 380Q550 394 534 404L520 407Q512 409 507 400L403 243Q392 234 395 222L396 204Z" fill="url(#hut-snow)" stroke="#c4d3c9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M172 202Q178 193 191 196Q212 188 219 199L223 206Q208 211 181 216L171 212Z" fill="url(#hut-snow)" stroke="#c4d3c9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M351 332Q362 324 373 329Q388 324 399 329Q415 323 424 332L419 338 355 341Z" fill="url(#hut-snow)" stroke="#c4d3c9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M307 637Q327 627 348 632Q386 621 420 628Q444 619 465 622L507 618Q526 614 535 620L534 629 315 656Z" fill="url(#hut-snow)" stroke="#c4d3c9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <g fill="none" stroke-linecap="round">
+      <path d="M99 377 315 121q18-21 38-13m11-5q17-28 27-21M404 205q-4 17 2 27l111 164M179 201q18-8 34-1M359 332q28-5 58-1M318 640q12-7 28-4m12-2 43-3" stroke="#fffdf1" stroke-width="2" opacity=".8" />
+      <path d="M96 389q7 3 14-4l211-254M515 402q8 3 17-3M182 213l32-7M358 338l58-3M318 652l211-26" stroke="#aec5c0" stroke-width="1.2" opacity=".65" />
+    </g>
+  </g>
+  <g id="greenery">
+    <path d="M278 401Q383 365 499 400" fill="none" stroke="url(#hut-pine)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M294 393 290 382M319 387 315 375M346 381 341 370M375 380 372 367M405 380 410 367M435 385 443 374M467 392 476 381" fill="none" stroke="#829573" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="386" cy="508" r="27" fill="none" stroke="url(#hut-pine)" stroke-width="12" />
+    <path d="M370 484 366 477M389 481 392 472M406 492 414 487M411 512 421 513M396 531 402 539M375 532 370 541M363 511 353 514" fill="none" stroke="#8da07a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M384 533Q366 516 361 532Q359 547 384 539Z" fill="url(#hut-ribbon)" stroke="#815b4c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M387 534Q406 516 411 532Q413 545 388 539Z" fill="url(#hut-ribbon)" stroke="#815b4c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M381 538 374 555 382 553 386 541 392 556 399 558 392 538Z" fill="url(#hut-ribbon)" stroke="#815b4c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="386" cy="536" r="4" fill="#bc8971" stroke="#815b4c" stroke-width="1.3" />
+    <g fill="none" stroke-linecap="round">
+      <path d="m292 389-8-5m27 0-7-6m27 0-8-6m29 5-7-7m28 7 3-8m18 10 5-7m20 11 6-6m17 12 7-5m-93 104 8-2m6-9 4-4m12-3 3 6m8 7 5 2m-4 12-5 5m-16 8-4-5m-11-4-5 1" stroke="#b2bf92" stroke-width="1.3" opacity=".65" />
+      <path d="M366 530q6-5 14 3m11 1q10-8 15-4m-21 12-7 9m12-10 6 11" stroke="#d0a298" stroke-width="1.1" opacity=".6" />
+    </g>
+  </g>
+  <g id="bulbs">
+    <path d="M279 406Q384 440 501 406" fill="none" stroke="#374a3d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="290" cy="414" r="8.5" fill="#f2cf82" opacity=".09" />
+    <circle cx="290" cy="414" r="5" fill="url(#hut-bulb)" stroke="#bc9b59" stroke-width="1.1" />
+    <circle cx="288.6" cy="412.5" r="1.4" fill="#fff9d8" opacity=".8" />
+    <circle cx="322" cy="421" r="8.5" fill="#f2cf82" opacity=".09" />
+    <circle cx="322" cy="421" r="5" fill="url(#hut-bulb)" stroke="#bc9b59" stroke-width="1.1" />
+    <circle cx="320.6" cy="419.5" r="1.4" fill="#fff9d8" opacity=".8" />
+    <circle cx="354" cy="428" r="8.5" fill="#f2cf82" opacity=".09" />
+    <circle cx="354" cy="428" r="5" fill="url(#hut-bulb)" stroke="#bc9b59" stroke-width="1.1" />
+    <circle cx="352.6" cy="426.5" r="1.4" fill="#fff9d8" opacity=".8" />
+    <circle cx="389" cy="430" r="8.5" fill="#f2cf82" opacity=".09" />
+    <circle cx="389" cy="430" r="5" fill="url(#hut-bulb)" stroke="#bc9b59" stroke-width="1.1" />
+    <circle cx="387.6" cy="428.5" r="1.4" fill="#fff9d8" opacity=".8" />
+    <circle cx="424" cy="428" r="8.5" fill="#f2cf82" opacity=".09" />
+    <circle cx="424" cy="428" r="5" fill="url(#hut-bulb)" stroke="#bc9b59" stroke-width="1.1" />
+    <circle cx="422.6" cy="426.5" r="1.4" fill="#fff9d8" opacity=".8" />
+    <circle cx="458" cy="420" r="8.5" fill="#f2cf82" opacity=".09" />
+    <circle cx="458" cy="420" r="5" fill="url(#hut-bulb)" stroke="#bc9b59" stroke-width="1.1" />
+    <circle cx="456.6" cy="418.5" r="1.4" fill="#fff9d8" opacity=".8" />
+    <circle cx="490" cy="414" r="8.5" fill="#f2cf82" opacity=".09" />
+    <circle cx="490" cy="414" r="5" fill="url(#hut-bulb)" stroke="#bc9b59" stroke-width="1.1" />
+    <circle cx="488.6" cy="412.5" r="1.4" fill="#fff9d8" opacity=".8" />
+  </g>
+  <g id="star-aerial">
+    <path d="M198 195 198 142" fill="none" stroke="#a38c5d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M185 167H211M188 178H208" fill="none" stroke="#a38c5d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M198 115 204 132 222 133 208 145 212 162 198 153 183 162 187 145 174 133 192 132Z" fill="url(#hut-star)" stroke="#a38c5d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+    <g fill="none" stroke-linecap="round">
+      <path d="M197 149v43m-10-26h9" stroke="#e6d6a4" stroke-width=".9" opacity=".8" />
+    </g>
+    <path d="M198 120 198 141 208 155 204 143 217 135 202 135Z" fill="#fff1bb" opacity=".5" />
+  </g>
+</svg>

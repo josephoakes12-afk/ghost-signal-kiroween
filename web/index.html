@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-game-template>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#141917">
+  <script src="/web/src/theme-init.js"></script>
+  <meta name="application-name" content="Ghost Signal">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="icon" href="/assets/branding/favicon-96.png?v=2" sizes="96x96" type="image/png">
+  <link rel="icon" href="/assets/branding/favicon.svg?v=2" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180">
+  <title>Ghost Signal — Free Daily Cryptogram &amp; Audio Puzzle</title>
+  <meta name="description" content="Play Ghost Signal, a free daily cryptogram carried by sound. Decode the hidden message, try past puzzles and compare your result. No account needed to play.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ghost Signal">
+  <meta property="og:title" content="Ghost Signal — Free Daily Cryptogram &amp; Audio Puzzle">
+  <meta property="og:description" content="Play Ghost Signal, a free daily cryptogram carried by sound. Decode the hidden message, try past puzzles and compare your result. No account needed to play.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://ghostsignal.builtby2.co.uk/">
+  <meta property="og:image" content="https://ghostsignal.builtby2.co.uk/preview/brand.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ghost Signal. A daily cryptogram, carried by sound.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ghost Signal — Free Daily Cryptogram &amp; Audio Puzzle">
+  <meta name="twitter:description" content="Play Ghost Signal, a free daily cryptogram carried by sound. Decode the hidden message, try past puzzles and compare your result. No account needed to play.">
+  <meta name="twitter:image" content="https://ghostsignal.builtby2.co.uk/preview/brand.png">
+  <meta name="twitter:image:alt" content="Ghost Signal. A daily cryptogram, carried by sound.">
+  <link rel="canonical" href="https://ghostsignal.builtby2.co.uk/">
+  <!--SITE_STRUCTURED_DATA-->
+  <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/game.css">
+  <link rel="stylesheet" href="/assets/community.css">
+  <link rel="stylesheet" href="/assets/account.css">
+  <link rel="stylesheet" href="/assets/stage-pages.css">
+  <link rel="stylesheet" href="/assets/account-refinement.css">
+  <link rel="stylesheet" href="/assets/leaderboard-refinement.css">
+  <link rel="stylesheet" href="/assets/seasonal-themes.css">
+  <link rel="stylesheet" href="/assets/finish-comparison.css">
+</head>
+<body>
+  <div class="station-startup" role="status"><img src="/assets/branding/favicon.svg" alt="" width="32" height="32"><span>Tuning in…</span></div>
+  <svg class="signal-pigments" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+    <linearGradient id="halloween-phosphor"><stop stop-color="#b895ce"/><stop offset=".37" stop-color="#efd0dc"/><stop offset=".66" stop-color="#daa185"/><stop offset="1" stop-color="#ffc987"/></linearGradient>
+    <pattern id="halloween-wisp" width="1" height="1" viewBox="0 0 32 32">
+      <path d="M1 27q9-5 8-16Q9 3 18 3q9 1 8 11-2 7 4 11l-6-1 1 5-7-6-3 5-1-5q-4 4-13 4Z" fill="#f2d9c4" stroke="#a486a8"/>
+      <path d="m12 12 6 1-2 4-3-1Zm9 1 3-3-1 6-3 1Zm-3 4q3-1 2 5l-3-1Z" fill="#382637"/>
+      <path d="m11 17-2 6 5-4m8 1 3 3" fill="none" stroke="#b99eaf" stroke-linecap="round"/>
+    </pattern>
+  </defs></svg>
+  <div class="seasonal-scene" aria-hidden="true" inert><span class="seasonal-corner-left"></span><span class="seasonal-corner-right"></span><div class="seasonal-flurries"><span class="seasonal-flake"></span><span class="seasonal-flake"></span><span class="seasonal-flake"></span><span class="seasonal-flake"></span><span class="seasonal-flake"></span><span class="seasonal-flake"></span><span class="seasonal-flake"></span><span class="seasonal-flake"></span><span class="seasonal-flake"></span><span class="seasonal-flake"></span><span class="seasonal-flake"></span><span class="seasonal-flake"></span></div></div>
+  <a class="skip-link" href="#game">Skip to puzzle</a>
+  <header class="app-header">
+    <div class="wordmark" aria-hidden="true" inert><span class="wordmark-ghost">GHOST</span><span class="wordmark-signal">SIGNAL</span></div>
+    <a id="stage-back" class="text-button stage-back" href="/" hidden><span aria-hidden="true">←</span><span id="stage-back-label">Back to signal</span></a>
+    <nav aria-label="Puzzle navigation">
+      <div id="active-destination" class="active-destination">
+        <a id="today-button" class="destination-link" href="/" aria-label="Today"><span class="station-icon icon-today" aria-hidden="true"></span><span class="destination-label">Today</span></a>
+      </div>
+      <span id="guide-nav-title" class="guide-nav-title" hidden>How to play</span>
+      <div class="puzzle-meta" id="puzzle-meta" hidden></div>
+    </nav>
+    <div class="arrival-controls">
+      <button type="button" class="text-button" id="skip-button" hidden>Skip intro</button>
+    </div>
+  </header>
+  <p id="view-status" class="view-status" role="status" aria-live="polite"></p>
+  <!--PUBLIC_GAME_INTRO-->
+  <noscript><style>.app-header,#game-frame,#station-tools,.welcome-dialog,.toast-stack{display:none!important}</style></noscript>
+  <div id="game-frame">
+  <main id="game" tabindex="-1">
+    <p id="puzzle-navigation-help" hidden>Tap a letter to replace it. Typing updates matching codes and moves to the next blank. Letters are checked automatically: a tick means correct and a cross means incorrect. In the daily game, five distinct incorrect letter guesses end the attempt. Repeating a tried guess adds no mistake; Undo does not refund mistakes. Arrows follow the visible rows; Home and End move to the row edges. Backspace clears a letter or moves back from a blank. Delete clears the current letter. Enter finds the next blank. Tab moves through controls; Control or Command Z undoes a daily edit.</p>
+    <section id="daily-view" class="game-view daily-view" aria-labelledby="phase-title" tabindex="-1" data-nosnippet>
+      <div class="phase-copy">
+        <h2 id="phase-title">Receiving a daily cryptogram…</h2>
+        <p id="intro">A short audio transmission carries a coded message. Receive its letters, then uncover what they mean.</p>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="play-workspace" id="play-workspace">
+        <div class="play-board">
+          <div class="puzzle-session-shell">
+            <div id="puzzle-session-status" class="puzzle-session-status" role="group" aria-label="Attempt progress" hidden>
+              <span class="session-time"><span class="session-label">Time</span><time id="puzzle-timer" aria-label="Elapsed time" datetime="PT0S">00:00</time></span>
+              <div class="signal-budget" aria-label="Signal allowance"><div id="mistake-segments" class="mistake-segments" aria-hidden="true"><span class="signal-segment"></span><span class="signal-segment"></span><span class="signal-segment"></span><span class="signal-segment"></span><span class="signal-segment"></span></div><p id="mistakes-status" class="sr-only" role="status" aria-live="polite"></p></div>
+            </div>
+          </div>
+          <div id="receiver-stage" class="receiver-stage" data-phase="idle">
+            <svg id="signal-wave" class="signal-wave" viewBox="0 0 640 120" preserveAspectRatio="none" role="img" aria-label="The incoming audio waveform">
+              <line x1="0" y1="60" x2="640" y2="60" class="wave-baseline"></line>
+              <path id="signal-ticks" d="M 0 51 V 69 M 80 56 V 64 M 160 56 V 64 M 240 56 V 64 M 320 51 V 69 M 400 56 V 64 M 480 56 V 64 M 560 56 V 64 M 640 51 V 69"></path>
+              <path id="signal-halo" d="M 0 60 L 640 60"></path>
+              <path id="signal-trace" d="M 0 60 L 640 60"></path>
+              <circle id="signal-point" r="2.5" cx="0" cy="60"></circle>
+            </svg>
+            <p id="arrival-caption" class="arrival-caption" aria-hidden="true" hidden>A daily cryptogram. Carried by sound.</p>
+            <div id="puzzle-grid" class="puzzle-grid" role="group" aria-label="Decipher the coded message" aria-describedby="puzzle-navigation-help" hidden></div>
+            <div id="glyph-layer" class="glyph-layer" aria-hidden="true"></div>
+            <div id="resolution-layer" class="resolution-layer" aria-hidden="true"></div>
+            <section id="solved-panel" class="solved-panel" hidden tabindex="-1" aria-labelledby="solved-message">
+              <p id="solved-message"></p>
+            </section>
+          </div>
+          <div id="game-assistance" class="game-assistance" role="region" aria-label="Revealed hints" hidden>
+            <p id="clue" class="clue" aria-live="polite" hidden></p>
+            <p id="letter-hint" class="letter-hint" aria-live="polite" hidden><span class="sr-only">Revealed letter: </span><span id="letter-hint-pair"></span></p>
+          </div>
+          <p id="instruction" class="instruction sr-only" hidden>Each coded letter stands for another. Choose a blank and type. Matching letters change together.</p>
+          <div class="receiver-controls" id="receiver-controls">
+            <button type="button" class="button primary" id="receive-button" disabled hidden>Receive transmission</button>
+          </div>
+          <p class="save-status" id="save-status" role="status"></p>
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+          <button type="button" class="text-button" id="restore-draft" hidden>Restore my unsaved guesses</button>
+          <button type="button" class="button" id="retry-button" hidden>Try again</button>
+          <button type="button" class="button primary" id="account-reconnect-button" hidden>Sign in again</button>
+    <section id="results-view" class="utility-view results-view inline-results" aria-labelledby="results-heading" tabindex="-1" hidden>
+      <p id="results-status" class="community-status" role="status" aria-live="polite"></p>
+      <button type="button" id="results-retry" class="text-button" hidden>Try loading your result again</button>
+      <div id="results-content" hidden>
+        <h2 id="results-heading" class="sr-only" tabindex="-1">Your result</h2>
+        <p id="results-summary" class="results-summary" hidden></p>
+        <div id="results-comparison"></div>
+        <div class="result-sharing"><button type="button" id="results-share" class="button primary" hidden>Challenge a friend</button><div id="results-share-fallback" class="result-share-fallback" role="group" aria-label="Other ways to send your challenge" hidden><button type="button" id="results-share-download" class="text-button">Download image</button><button type="button" id="results-share-copy" class="text-button">Copy challenge</button><a id="results-share-link" class="text-button" href="/" hidden>Open puzzle</a><div id="results-share-manual" class="result-share-manual" hidden><label for="results-share-message">Your challenge</label><textarea id="results-share-message" class="result-share-message" rows="9" readonly spellcheck="false"></textarea></div></div></div>
+        <div class="result-navigation">
+          <button type="button" id="results-board-action" class="text-button">Leaderboard <span aria-hidden="true">→</span></button>
+          <button type="button" id="results-review-message" class="text-button" aria-controls="solved-panel game-assistance" aria-expanded="false" hidden>Decoded message</button>
+        </div>
+        <details id="results-invite" hidden><summary>Save your progress</summary>
+          <p>Sync this result and your streaks across devices. A public name puts your eligible results on the leaderboard.</p>
+          <button type="button" id="results-account-action" class="button">Create an account</button>
+          <button type="button" id="results-login-action" class="text-button">Sign in</button>
+        </details>
+      </div>
+    </section>
+        </div>
+      </div>
+      <section id="unavailable" class="unavailable" hidden>
+        <h2>No transmission scheduled for today</h2>
+        <p>Choose a previous puzzle from the Archive, or try the practice transmission.</p>
+        <button type="button" class="button" id="unavailable-archive">Browse archive</button>
+        <a class="button" href="/practice.html">Practice puzzle</a>
+      </section>
+      <noscript>Ghost Signal needs JavaScript to recover the coded letters from audio and save your puzzle progress.</noscript>
+    </section>
+    <section id="how-to-play" class="game-view tutorial-view" aria-labelledby="how-to-play-title" tabindex="-1" hidden>
+      <h2 id="how-to-play-title" class="sr-only">How to play</h2>
+      <div class="tutorial-step-copy" aria-live="polite" aria-atomic="true">
+        <p id="tutorial-step" class="tutorial-step">Step 1 of 3 · Receive</p>
+        <h2 id="tutorial-title">First, catch the signal.</h2>
+        <p id="tutorial-copy">Receive a short welcome message. Sound is optional: the receiver recovers the coded letters from the recording either way.</p>
+      </div>
+      <div id="tutorial-stage" class="receiver-stage tutorial-stage" data-phase="idle">
+        <svg id="tutorial-wave" class="signal-wave tutorial-wave" viewBox="0 0 640 120" preserveAspectRatio="none" role="img" aria-label="The welcome transmission waveform">
+          <line x1="0" y1="60" x2="640" y2="60" class="wave-baseline"></line>
+          <path id="tutorial-trace" class="tutorial-trace" d="M 0 60 L 640 60"></path>
+        </svg>
+        <div id="tutorial-grid" class="puzzle-grid tutorial-grid" role="group" aria-label="Decipher the welcome message" aria-describedby="tutorial-copy puzzle-navigation-help" hidden></div>
+        <div id="tutorial-glyph-layer" class="glyph-layer" aria-hidden="true"></div>
+      </div>
+      <p id="tutorial-feedback" class="tutorial-feedback" role="status" aria-live="polite"></p>
+      <div class="tutorial-controls">
+        <label class="sound-setting"><input type="checkbox" id="tutorial-sound">Sound</label>
+        <button type="button" class="button primary" id="tutorial-start">Receive welcome</button>
+        <button type="button" class="text-button" id="tutorial-skip" hidden>Skip animation</button>
+        <button type="button" class="button primary" id="tutorial-next" hidden>Continue</button>
+        <button type="button" class="button" id="tutorial-assist" hidden>Reveal next letter</button>
+        <button type="button" class="button" id="tutorial-retry" hidden>Try receiving again</button>
+        <button type="button" class="text-button" id="tutorial-restart" hidden>Start tutorial again</button>
+        <button type="button" class="button primary" id="tutorial-finish" hidden>Play today’s game</button>
+      </div>
+    </section>
+    <section id="past-games" class="game-view past-games" aria-labelledby="past-games-title" tabindex="-1" hidden>
+      <h2 id="past-games-title" class="sr-only">Archive</h2>
+      <button type="button" id="past-games-back-today" class="text-button" hidden>Today’s game</button>
+      <p id="past-games-status" class="past-games-status" data-state="loading" role="status" aria-live="polite">Loading archive…</p>
+      <div id="past-games-list" class="past-games-list"></div>
+      <button type="button" id="past-games-retry" class="button" hidden>Try loading archive again</button>
+      <p id="past-games-progress-status" class="past-games-status" role="status" aria-live="polite" hidden></p>
+      <button type="button" id="past-games-progress-retry" class="text-button" hidden>Retry saved progress</button>
+    </section>
+    <section id="hints-dialog" class="game-view utility-view station-page hints-page" aria-labelledby="hints-title" tabindex="-1" data-nosnippet hidden>
+      <h2 id="hints-title" class="sr-only">Hints</h2>
+      <p id="hints-unavailable" class="stage-page-copy" hidden>Receive the transmission first.</p>
+      <div id="hint-options">
+        <div class="hint-option"><h2>The written clue</h2><p>A nudge towards the meaning. No letters given away.</p>
+          <button type="button" class="text-button stage-text-action" id="clue-toggle" aria-expanded="false" aria-controls="clue"><span id="clue-toggle-label">Reveal written clue</span><span aria-hidden="true">+</span></button>
+        </div>
+        <div class="hint-option"><h2>One letter of light</h2><p id="hint-use-note">Reveal a letter. Marked on your result.</p>
+          <button type="button" class="text-button stage-text-action" id="hint-button" aria-controls="letter-hint">Reveal a letter</button>
+        </div>
+      </div>
+    </section>
+  <section id="settings-dialog" class="game-view utility-view station-page" tabindex="-1" hidden aria-labelledby="settings-title">
+    <h2 id="settings-title" class="sr-only">Settings</h2>
+    <a class="text-button stage-text-action" href="/about">About Ghost Signal <span aria-hidden="true">↗</span></a>
+    <label class="station-setting-row theme-setting-row" for="theme-preference"><span><strong>Theme</strong><small id="theme-description">Follow the season, or keep a favourite.</small></span><select id="theme-preference" aria-label="Theme" aria-describedby="theme-description"><option value="seasonal">Follow the season</option><option value="original">Original</option><option value="halloween">Halloween</option><option value="winter">Winter</option><option value="christmas">Christmas</option></select></label>
+    <label class="station-setting-row" for="sound"><span><strong>Sound</strong><small id="sound-description">Sound is on by default. Your choice is remembered.</small></span><input type="checkbox" id="sound" aria-label="Sound" aria-describedby="sound-description"></label>
+    <label class="station-setting-row" for="animation-preference"><span><strong>Animations</strong><small id="motion-description">Your device’s reduced motion setting is always respected.</small></span><select id="animation-preference" aria-label="Animations" aria-describedby="motion-description"><option value="system">Use device setting</option><option value="reduced">Reduce animations</option></select></label>
+    <button type="button" class="station-menu-action" id="opening-replay-button" hidden><span>Replay opening</span><span aria-hidden="true">↶</span></button>
+    <button type="button" class="station-menu-action" id="replay-button" hidden><span>Replay transmission audio</span><span aria-hidden="true">▷</span></button>
+    <p class="station-menu-note" id="settings-status" role="status" aria-live="polite">Turn on Sound to hear the transmission.</p>
+    <div id="settings-auth" class="settings-auth" hidden><button type="button" id="settings-signin" class="text-button">Sign in</button><span aria-hidden="true">·</span><button type="button" id="settings-signup" class="text-button">Sign up</button></div>
+  </section>
+  <section id="leaderboard-dialog" class="game-view utility-view station-page community-dialog" tabindex="-1" hidden aria-labelledby="leaderboard-title" data-nosnippet>
+    <p id="community-transmission" class="community-eyebrow sr-only">Station records</p>
+    <h2 id="leaderboard-title" class="sr-only">Leaderboard</h2>
+    <section id="community-board" class="community-panel" aria-label="Leaderboard results">
+      <p id="community-load-status" class="community-status" role="status" aria-live="polite"></p>
+      <div id="community-comparison" hidden></div>
+      <div id="community-empty" class="community-empty" hidden>
+        <svg class="community-empty-signal" viewBox="0 0 240 56" aria-hidden="true"><path d="M4 28H72L83 26L90 31L97 22L104 36L111 16L118 41L125 11L132 38L139 19L146 33L153 25L160 28H236"/></svg>
+        <p>No ranked signals yet.</p>
+      </div>
+      <details id="community-table-wrap" hidden>
+        <summary id="community-total" class="community-note community-total">Ranked results</summary>
+        <p id="community-ranking-rule" class="community-rule">Fewest mistakes, then time. Letter hints marked.</p>
+        <table class="community-table">
+          <caption class="sr-only">Leaderboard for this transmission. Equal performances share a rank.</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Rank</span>#</th><th scope="col">Player</th><th scope="col">Mistakes</th><th scope="col">Time</th></tr></thead>
+          <tbody id="community-rows"></tbody>
+        </table>
+      </details>
+      <div id="community-your-result" class="community-your-result" aria-label="Your result" hidden></div>
+      <p id="community-participation-note" class="community-note community-participation-note"></p>
+    </section>
+    <button type="button" id="community-retry" class="text-button community-retry" hidden>Try loading again <span aria-hidden="true">↶</span></button>
+  </section>
+  <section id="account-dialog" class="game-view utility-view station-page account-dialog" tabindex="-1" hidden aria-labelledby="account-title" aria-describedby="account-copy" data-nosnippet>
+    <button type="button" class="dialog-close" hidden id="account-close" aria-label="Close account"><span aria-hidden="true">×</span></button>
+    <p class="account-eyebrow"><img src="/assets/branding/ghost-signal-mark.svg" width="28" height="28" alt=""> Ghost Signal</p>
+    <h2 id="account-title">Sign in</h2>
+    <p id="account-copy" class="account-copy">Sign in to carry your progress and streaks between devices.</p>
+    <p id="account-connected-email" class="account-connected-email" hidden></p>
+    <form id="account-form" class="account-form" hidden>
+      <div id="account-email-field" class="account-field">
+        <label for="account-email">Email</label>
+        <input id="account-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+      </div>
+      <div id="account-password-field" class="account-field">
+        <label for="account-password">Password</label>
+        <input id="account-password" name="password" type="password" autocomplete="current-password" maxlength="128" required aria-describedby="account-password-note">
+      </div>
+      <div id="account-confirm-field" class="account-field" hidden>
+        <label for="account-password-confirm">Confirm password</label>
+        <input id="account-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" maxlength="128">
+      </div>
+      <p id="account-password-note" class="account-note" hidden>Use 12–128 characters. A longer, unique password keeps your station secure.</p>
+      <button type="submit" id="account-submit" class="button primary">Sign in</button>
+    </form>
+    <form id="account-name-form" class="account-form account-name-form" hidden>
+      <div id="account-name-avatar" class="account-name-avatar" aria-hidden="true"></div>
+      <div class="account-field">
+        <label for="account-display-name">Display name</label>
+        <input id="account-display-name" name="displayName" type="text" autocomplete="nickname" autocapitalize="words" spellcheck="false" maxlength="40" required aria-describedby="account-copy">
+      </div>
+      <button type="submit" id="account-name-submit" class="button primary">Confirm name</button>
+    </form>
+    <div id="account-data-view" class="profile-data-actions" role="group" hidden aria-label="Your account data">
+      <p id="account-data-scope" class="community-note"></p>
+      <div id="account-data-actions" class="profile-actions" hidden><button type="button" id="account-data-export" class="text-button">Download my data</button><button type="button" id="account-data-delete-open" class="text-button profile-delete-link" aria-expanded="false" aria-controls="account-data-delete-panel">Delete account</button></div>
+      <div id="account-data-delete-panel" class="profile-delete-panel" hidden>
+        <p id="account-data-delete-copy"></p>
+        <form id="account-data-delete-form" novalidate><label for="account-data-confirmation">Type DELETE to confirm</label><input id="account-data-confirmation" name="confirmation" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" aria-describedby="account-status"><div class="profile-actions"><button type="submit" id="account-data-delete-submit" class="button profile-delete-submit" disabled>Delete permanently</button><button type="button" id="account-data-delete-cancel" class="text-button">Keep my account</button></div></form>
+      </div>
+      <p id="account-data-fallback" class="community-note" hidden>See <a href="/delete-account.html">account deletion and support</a> for other ways to manage your account.</p>
+      <div class="profile-actions"><button type="button" id="account-data-retry" class="text-button">Check account again</button><button type="button" id="account-data-back" class="text-button">Back</button></div>
+    </div>
+    <div id="account-providers" class="account-providers" hidden>
+      <p class="account-provider-divider" aria-hidden="true">or</p>
+      <button type="button" id="account-google" class="account-provider" hidden><img class="google-signin-artwork" src="/assets/branding/providers/google-signin-dark@4x.png" width="198" height="44" alt=""><span class="sr-only">Sign in with Google</span></button>
+      <button type="button" id="account-apple" class="account-provider" hidden><img class="apple-signin-artwork" src="/assets/branding/providers/apple-signin-logo-black.svg" width="24" height="44" alt=""><span>Sign in with Apple</span></button>
+    </div>
+    <p id="account-legal" class="account-legal" hidden>Creating an account means accepting our <a href="/terms.html">Terms of use</a>. See our <a href="/privacy.html">Privacy policy</a>.</p>
+    <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
+    <div class="account-links">
+      <button type="button" id="account-create-link" class="text-button" data-account-view="signup" hidden>Create an account <span aria-hidden="true">↗</span></button>
+      <button type="button" id="account-forgot-link" class="text-button" data-account-view="recovery" hidden>Forgot your password?</button>
+      <button type="button" id="account-login-link" class="text-button" data-account-view="login" hidden>Back to sign in</button>
+      <button type="button" id="account-reset-link" class="text-button" data-account-view="recovery" hidden>Reset your password</button>
+      <button type="button" id="account-logout" class="text-button" hidden>Sign out</button>
+      <button type="button" id="account-data-open" class="text-button" hidden>Your data</button>
+      <button type="button" id="account-retry" class="text-button" hidden>Try connecting again <span aria-hidden="true">↶</span></button>
+    </div>
+  </section>
+    <section id="profile-view" class="game-view utility-view profile-view" aria-labelledby="profile-title" tabindex="-1" hidden data-nosnippet>
+      <h2 id="profile-title" class="sr-only">Profile</h2>
+      <p id="profile-status" class="community-status" role="status" aria-live="polite"></p><button type="button" id="profile-retry" class="text-button" hidden>Try loading again</button>
+      <div id="profile-content" hidden>
+        <form id="profile-name-form" class="profile-name-form" hidden><div id="profile-avatar" class="profile-avatar" aria-hidden="true"></div><label for="profile-name" class="view-eyebrow">Display name</label><div class="station-name-line"><input id="profile-name" name="displayName" type="text" maxlength="40" autocomplete="nickname" autocapitalize="words" spellcheck="false" placeholder="Your display name" aria-describedby="profile-name-note profile-name-status" required><button type="submit" id="profile-name-save" class="text-button">Save name</button></div><p id="profile-name-note" class="community-note"></p><p id="profile-name-status" class="station-name-status" role="status" aria-live="polite"></p></form>
+        <dl class="profile-streaks"><div><dt>Daily streak</dt><dd id="profile-current-streak">0</dd></div><div><dt>Best streak</dt><dd id="profile-best-streak">0</dd></div><div><dt>Clean streak</dt><dd id="profile-clean-streak">0</dd></div><div><dt>Best clean streak</dt><dd id="profile-best-clean-streak">0</dd></div></dl>
+        <p class="view-eyebrow">Your last seven days</p><ol id="profile-week" class="station-week" aria-label="Daily finishes over the past seven days"></ol>
+        <dl class="profile-totals"><div><dt>Attempted</dt><dd id="profile-played">0</dd></div><div><dt>Deciphered</dt><dd id="profile-solved">0</dd></div><div><dt>Lost signals</dt><dd id="profile-failed">0</dd></div><div><dt>Clean solves</dt><dd id="profile-clean-rate">—</dd></div></dl>
+        <div class="profile-actions"><button type="button" id="profile-password-action" class="text-button">Change password</button><button type="button" id="profile-signout" class="text-button">Sign out</button></div>
+        <section id="profile-data-actions" class="profile-data-actions" aria-labelledby="profile-data-title" hidden>
+          <h2 id="profile-data-title" class="view-eyebrow">Your data</h2>
+          <div class="profile-actions"><button type="button" id="profile-export" class="text-button">Download my data</button><button type="button" id="profile-delete-open" class="text-button profile-delete-link" aria-expanded="false" aria-controls="profile-delete-panel">Delete account</button></div>
+          <div id="profile-delete-panel" class="profile-delete-panel" hidden>
+            <h3>Delete your account?</h3>
+            <p>This permanently removes your account, saved games, streaks and leaderboard results. You’ll be signed out on every device.</p>
+            <p>You can download your data above before continuing.</p>
+            <form id="profile-delete-form" novalidate>
+              <label for="profile-delete-confirmation">Type DELETE to confirm</label>
+              <input id="profile-delete-confirmation" name="confirmation" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" aria-describedby="profile-data-status">
+              <div class="profile-actions"><button type="submit" id="profile-delete-submit" class="button profile-delete-submit" disabled>Delete permanently</button><button type="button" id="profile-delete-cancel" class="text-button">Keep my account</button></div>
+            </form>
+          </div>
+          <p id="profile-data-status" class="community-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <div id="profile-join" hidden><h2 class="stage-page-title">Keep your signal.</h2><p class="stage-page-copy">Sync your progress across devices and build your daily streak.</p><div class="profile-actions"><button type="button" id="profile-signup" class="button primary">Sign up</button><button type="button" id="profile-signin" class="text-button">Sign in</button></div></div>
+    </section>
+    <nav id="station-tools" class="station-tools" aria-label="Station tools" data-ready="false">
+      <nav id="rail-destinations" class="rail-destinations" aria-label="Other transmissions">
+        <a id="archive-button" class="destination-link" href="/archive" aria-label="Archive"><span class="station-icon icon-archive" aria-hidden="true"></span><span class="destination-label">Archive</span></a>
+      </nav>
+      <button type="button" class="station-tool" id="hints-button" aria-label="Hints and written clue" aria-controls="hints-dialog"><span class="station-icon icon-hint" aria-hidden="true"></span><span class="station-tool-label" aria-hidden="true">Hints</span></button>
+      <button type="button" class="station-tool" id="leaderboard-button" aria-label="Leaderboard" aria-controls="leaderboard-dialog"><span class="station-icon icon-leaderboard" aria-hidden="true"></span><span class="station-tool-label" aria-hidden="true">Leaderboard</span></button>
+      <a class="station-tool" id="station-help-button" href="/how-to-play" aria-label="How to play"><span class="station-icon icon-help" aria-hidden="true"></span><span class="station-tool-label" aria-hidden="true">How to play</span></a>
+      <button type="button" class="station-tool" id="settings-button" aria-label="Settings" aria-controls="settings-dialog"><span class="station-icon icon-settings" aria-hidden="true"></span><span class="station-tool-label" aria-hidden="true">Settings</span></button>
+      <button type="button" class="station-tool" id="profile-button" aria-label="Profile" aria-controls="profile-view" hidden><span id="rail-player-avatar" class="rail-player-avatar station-icon icon-profile" aria-hidden="true"></span><span class="station-tool-label" aria-hidden="true">Profile</span></button>
+    </nav>
+  </main>
+  </div>
+  <footer class="app-footer">
+    <div class="seasonal-village">
+      <span class="seasonal-snowdrift" aria-hidden="true"></span><span class="seasonal-snowman" aria-hidden="true"></span>
+      <button id="seasonal-house" class="seasonal-house" type="button" aria-label="Let the station ghosts out" aria-pressed="false"><span class="seasonal-house-glow" aria-hidden="true"></span><span class="seasonal-house-art" aria-hidden="true"></span><span class="seasonal-house-ghost" data-ghost="frost" aria-hidden="true"></span><span class="seasonal-house-ghost" data-ghost="ember" aria-hidden="true"></span><span class="seasonal-house-ghost" data-ghost="holly" aria-hidden="true"></span></button>
+    </div>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="/terms.html">Terms of use</a>
+      <a href="/privacy.html">Privacy policy</a>
+    </nav>
+    <p class="footer-copyright">© 2026 Ghost Signal · BuiltBy2</p>
+  </footer>
+
+
+
+
+
+  <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-copy">
+    <button type="button" class="welcome-close" id="welcome-close" aria-label="Close welcome"><span aria-hidden="true">×</span></button>
+    <svg id="welcome-preview" class="welcome-preview" viewBox="0 0 280 88" aria-hidden="true" focusable="false">
+      <line class="welcome-preview-baseline" x1="8" y1="44" x2="272" y2="44"></line>
+      <path id="welcome-preview-path" d=""></path>
+    </svg>
+    <h2 id="welcome-title">New to the station?</h2>
+    <p id="welcome-copy">Every day, a signal arrives. Turn its coded letters into a message.</p>
+    <div class="welcome-actions">
+      <button type="button" class="button primary" id="welcome-learn" autofocus>Show me how</button>
+      <button type="button" class="text-button" id="welcome-dismiss">I’ll try it</button>
+    </div>
+  </dialog>
+  <script type="module" src="/web/src/main.js"></script>
+<div id="toast-region" class="toast-stack" role="region" aria-label="Notifications"></div>
+</body>
+</html>

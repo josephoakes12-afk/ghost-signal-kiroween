@@ -1,0 +1,27 @@
+/* Accounts live in the station menu; the puzzle keeps its quiet layout. */
+.account-dialog { max-width: 470px; padding: 35px 38px 28px; scrollbar-width: thin; }
+.account-dialog .account-eyebrow { margin: 0 0 9px; font-size: 9px; line-height: 1.5; letter-spacing: 1.7px; text-transform: uppercase; color: var(--accent); }
+.account-dialog h2 { margin-bottom: 15px; font-size: 41px; }
+.account-dialog .account-copy { margin: 0 0 27px; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.account-form { margin-top: 8px; }
+.account-field { margin-top: 21px; }
+.account-field label { display: block; margin-bottom: 3px; color: var(--muted); font-size: 10px; }
+.account-field input { display: block; width: 100%; min-height: 47px; padding: 8px 0 11px; border: 0; border-bottom: 1px solid #66705c; border-radius: 0; background: transparent; color: var(--text); font: 400 16px/1.4 "Space Grotesk", system-ui, sans-serif; outline-offset: 5px; transition: border-color .2s; }
+.account-field input:focus { border-color: var(--accent); }
+.account-field input[aria-invalid="true"] { border-color: var(--error); }
+.account-field input:-webkit-autofill { -webkit-text-fill-color: var(--text); -webkit-box-shadow: 0 0 0 100px #19201c inset; caret-color: var(--text); }
+.account-form .button { margin-top: 28px; min-width: 140px; }
+.account-dialog .account-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.account-dialog .account-status { margin: 16px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.account-status:empty { display: none; }
+.account-status[data-kind="error"] { color: var(--error); }
+.account-dialog .account-connected-email { margin: -8px 0 25px; color: var(--accent); font-size: 12px; overflow-wrap: anywhere; }
+.account-links { display: flex; flex-wrap: wrap; gap: 1px 22px; margin-top: 12px; }
+.account-links .text-button { min-height: 44px; padding-left: 0; padding-right: 0; font-size: 11px; color: var(--accent); }
+.account-dialog > .dialog-actions { margin-top: 25px; }
+.account-dialog > .dialog-actions .text-button { font-size: 11px; color: var(--muted); padding-right: 0; }
+@media (max-width:520px) {
+  .account-dialog { padding: 29px 23px 22px; }
+  .account-dialog h2 { font-size: 36px; }
+  .account-dialog .account-copy { margin-bottom: 21px; }
+}

@@ -1,0 +1,56 @@
+/* Email is the primary path. Provider artwork stays authentic and optional. */
+#game #account-dialog { max-width: 420px; }
+#game #account-dialog .account-copy { margin-bottom: 24px; max-width: 36ch; }
+#game #account-dialog .account-form { margin-top: 0; }
+#game #account-dialog .account-field { margin-top: 18px; }
+#game #account-dialog .account-field:first-child { margin-top: 0; }
+#game #account-dialog .account-field label { margin-bottom: 5px; font-size: 11px; }
+#game #account-dialog .account-field input { min-height: 46px; padding-top: 8px; padding-bottom: 10px; }
+#game #account-dialog .account-field input:focus-visible,
+#game #profile-view #profile-name:focus-visible { outline: none; border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+#game #account-dialog .account-field input[aria-invalid="true"]:focus-visible,
+#game #profile-view #profile-name[aria-invalid="true"]:focus-visible { border-bottom-color: var(--error); box-shadow: 0 1px 0 var(--error); }
+@media (forced-colors: active) {
+  #game #account-dialog .account-field input:focus-visible,
+  #game #profile-view #profile-name:focus-visible { outline: 2px solid Highlight; outline-offset: 4px; box-shadow: none; }
+}
+#game #account-dialog .account-form .button { margin-top: 24px; }
+#game #account-dialog .account-name-form { animation: profile-data-arrive .3s ease both; }
+#game #account-dialog .account-name-avatar { width: 80px; height: 80px; margin: 0 0 24px; }
+#game #account-dialog .account-name-avatar svg { display: block; }
+#game #account-dialog .account-name-form .account-field { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { #game #account-dialog .account-name-form { animation: none; } }
+body[data-motion="reduced"] #game #account-dialog .account-name-form { animation: none; }
+#account-dialog #account-providers { grid-template-columns: minmax(0, 198px); gap: 12px; margin-top: 20px; }
+#account-dialog .account-provider-divider { display: flex; align-items: center; gap: 13px; margin: 0; color: var(--muted); font: 400 10px/1.5 "Space Grotesk", system-ui, sans-serif; }
+#account-dialog .account-provider-divider::before,
+#account-dialog .account-provider-divider::after { content: ""; height: 1px; flex: 1; background: currentColor; opacity: .18; }
+#game #account-dialog .account-legal { margin-top: 18px; }
+#game #account-dialog .account-links { margin-top: 10px; gap: 0 20px; }
+#account-dialog #account-providers[hidden],
+#account-dialog .account-provider[hidden] { display: none; }
+/* Personal data controls stay quiet until an explicit destructive choice. */
+.profile-data-actions { margin-top: 30px; padding-top: 23px; border-top: 1px solid var(--rule); }
+.profile-data-actions > .view-eyebrow { margin: 0; font-size: 10px; }
+.profile-data-actions > .profile-actions { margin-top: 8px; }
+.profile-actions .profile-delete-link { color: var(--muted); }
+.profile-actions .profile-delete-link:hover, .profile-actions .profile-delete-link[aria-expanded="true"] { color: var(--error); }
+.profile-delete-panel { padding-top: 23px; animation: profile-data-arrive .3s ease both; }
+.profile-delete-panel h3 { margin: 0 0 12px; color: var(--text); font: 400 clamp(26px, 4vw, 32px)/1.2 "Instrument Serif", Georgia, serif; }
+.profile-delete-panel p { margin: 0 0 12px; max-width: 48ch; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.profile-delete-panel label { display: block; margin: 23px 0 6px; color: var(--text); font-size: 11px; }
+.profile-delete-panel input { display: block; box-sizing: border-box; width: 100%; max-width: 250px; min-height: 46px; padding: 9px 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; color: var(--text); background: transparent; font: 400 16px/1.5 "Space Grotesk", system-ui, sans-serif; letter-spacing: .14em; }
+.profile-delete-panel input:focus-visible { outline: none; border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+.profile-delete-panel input[aria-invalid="true"] { border-bottom-color: var(--error); }
+.profile-delete-panel .profile-delete-submit { min-height: 44px; border: 1px solid var(--error); color: var(--error); background: transparent; }
+.profile-delete-panel .profile-delete-submit:hover:not(:disabled) { background: #e7a18c0d; }
+.profile-delete-panel .profile-delete-submit:disabled { opacity: .35; }
+.profile-data-actions[hidden], .profile-delete-panel[hidden] { display: none; }
+.profile-data-actions .community-status:empty { display: none; }
+@keyframes profile-data-arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .profile-delete-panel { animation: none; } }
+body[data-motion="reduced"] .profile-delete-panel { animation: none; }
+@media (max-width: 620px) {
+  #game #account-dialog .account-copy { margin-bottom: 21px; }
+  #game #account-dialog .account-field { margin-top: 16px; }
+}

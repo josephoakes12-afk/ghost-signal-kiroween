@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 60" fill="none">
+  <defs>
+    <linearGradient id="shroud" x1="0" y1="0" x2=".77" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e3d1ca"/><stop offset=".4" stop-color="#b6a4b6"/><stop offset="1" stop-color="#72647e"/>
+    </linearGradient>
+    <linearGradient id="cowl" x1=".2" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#bda9bc"/><stop offset=".45" stop-color="#71637e"/><stop offset="1" stop-color="#42394f"/>
+    </linearGradient>
+    <linearGradient id="bone" x2=".3" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f2d9bd"/><stop offset=".57" stop-color="#c6a795"/><stop offset="1" stop-color="#8b7281"/>
+    </linearGradient>
+  </defs>
+  <!-- The widow's veil breaks into strips below its hollow porcelain mask. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 51c6-9 6-11 7-23C12 16 15 8 24 5c6 1 12 8 13 18l2 14 6 6-6-1 3 8-10-8 2 13c-8-1-10-7-12-12l-1 11-5-8-8 8 3-10Z" fill="url(#shroud)" stroke="#3e3246" stroke-width="1.4"/>
+    <path d="M13 39c2-10 2-20 6-25l-1 12-1 7-2 10m10-8 4 10-2-11m5-18c3 6 2 12 5 20" stroke="#76657d" stroke-width="1.5"/>
+    <path d="M17 24q2-10 7-13 8 3 9 11l-3 9-5 5-5-4Z" fill="#332a39"/>
+    <path d="M19 21q.3-6 6-8 5 1 6 7l-2 3-1 6-3 2-4-4-1-5Z" fill="url(#bone)"/>
+    <path d="m20 19 4 1-.7 3-2.5-.2Zm6 1 3-2 .5 3-2.8 1.4Zm-1.8 5 .6-2.1 1 1.9-1 .4Z" fill="#352838"/>
+    <path d="m23 28 3 1 1-2" stroke="#5d424e" stroke-width="1"/>
+    <path d="M12 41q3-1 4-7m3-22q3-4 6-4m7 5 3 8" stroke="#eadbd4" stroke-width="1.1"/>
+  </g>
+  <!-- A bell ringer hovers in a deep hood, carrying a watch lantern. -->
+  <g transform="translate(50)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 48c7-6 8-12 8-18l-3-3 3-9q4-8 10-13 8 6 10 17l-3 7 3 11 7 3-5 3 6 4-11-1-3 7-6-10-1 8-6-6-10 4Z" fill="url(#cowl)" stroke="#302738" stroke-width="1.5"/>
+    <path d="M18 24c1-5 3-9 8-13 4 3 6 7 7 12l-6 8-8-2Z" fill="#292430" stroke="#d6babb" stroke-width="1.15"/>
+    <path d="m21 20 4 1.7-1.5 1.5-2.5-.8Zm6 1.3 4-2-.6 2.7-3 1Z" fill="#f4c68e"/>
+    <path d="m22 32 2 9-4 6m9-16-1 8 4 6m-13-28 4-6" stroke="#a18d9e" stroke-width="1.25"/>
+    <path d="m18 32-6 2-3-4-1-4m1 6-3-4-1-4m6 8-1-4 1-4" stroke="#d8c5b2" stroke-width="1.4"/>
+    <path d="M5.5 32.7q1-4 3-4 3 0 3.5 4l2 2-1.5 10-6.9.3-2.2-10Z" fill="#54424c" stroke="#dfae7d" stroke-width="1"/>
+    <path d="m6.1 35.3 5.9-.2-1.4 7.7-3.6.3Z" fill="#edb678"/><path d="m8.6 35 .6 8" stroke="#8a5e5c" stroke-width=".9"/>
+  </g>
+  <!-- The aerial keeper has a split antler crown and a pointed burial mask. -->
+  <g transform="translate(100)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M5 50q9-5 11-15l-2-5 4-10 10-6 7 6-2 10 2 7 9 12-10-4 4 9-11-6-4 10-4-12-4 7-1-6Z" fill="url(#shroud)" stroke="#3a2f43" stroke-width="1.4"/>
+    <path d="m16 44 6-13 1 13m6-12 1 9 6 8" stroke="#7e6985" stroke-width="1.6"/>
+    <path d="M23 20 17 16l-4-8 .5-5M17 16l-6-2-4-4m7 0-5-3m20 13 6-6 3-8-.6-4M34 15l7-3 3-5m-7 1 5-4" stroke="#53434e" stroke-width="3.2"/>
+    <path d="m23 19-5-4-4-8m15 11 5-5 3-8m-21 8-5-1m25-1 4-2" stroke="#d3b0a1" stroke-width="1.25"/>
+    <path d="M18 24l2-6 4 1.6 3-2.3 5 .7 1.8 6-2.8 5.2-2.8 2.4-2 4.6-3.1-4-3.1-3.3Z" fill="url(#bone)" stroke="#52404b" stroke-width="1.1"/>
+    <path d="m19.8 22.8 5.3 1.3-.8 3.6-3.7-1.8Zm8.1 1.3 4.5-2-.6 3.6-3.2 2Zm-2.7 5.7 1.1-2 1.1 2.3-.9.8Z" fill="#392c3d"/>
+    <path d="m25.3 31.8.7 2.4m-2.7-14-1 2" stroke="#856a75" stroke-width="1"/>
+  </g>
+</svg>

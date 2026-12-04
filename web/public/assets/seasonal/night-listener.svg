@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 252" fill="none">
+  <defs>
+    <linearGradient id="plaster" x2="1" y2=".8" gradientUnits="objectBoundingBox">
+      <stop stop-color="#51454a"/><stop offset=".57" stop-color="#3d333c"/><stop offset="1" stop-color="#282531"/>
+    </linearGradient>
+    <linearGradient id="brass" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffd69a"/><stop offset="1" stop-color="#ce8056"/>
+    </linearGradient>
+    <radialGradient id="moon"><stop stop-color="#f2dec0"/><stop offset="1" stop-color="#cfb496"/></radialGradient>
+    <path id="bat" d="M0 2q3-1 6 1L8 0l1 3 2-2 1 3q4-2 8 0-4 0-5 3-3-2-5 1Q7 4 5 6 4 3 0 2Z"/>
+    <path id="fir" d="m0 0-2 7 1-.6-3 6 2-.5-4 7 4-1-4 7 5-1v3h2v-3l5 1-4-7 4 1-4-7 2 .5-3-6 1 .6Z"/>
+    <g id="light">
+      <path d="M0 10V4q0-4 3-4t3 4v6Z" fill="url(#brass)"/><path d="M3 1v10m-3-6h6" stroke="#50404a" stroke-width=".8"/>
+    </g>
+    <g id="pumpkin">
+      <path d="M8 5q-3-4-6 0-4 8 5 9 8 1 9-6-1-6-6-4Z" fill="#ac6947" stroke="#573e39" stroke-width=".9"/>
+      <path d="M8 4q-4 6-1 10m2-10q3 6 0 10" stroke="#754d3f"/><path d="M8 5q-1-4 3-5" stroke="#92926d" stroke-width="1.5"/>
+    </g>
+    <radialGradient id="aureole"><stop stop-color="#e7b991" stop-opacity=".17"/><stop offset=".53" stop-color="#dba989" stop-opacity=".07"/><stop offset="1" stop-color="#b78b89" stop-opacity="0"/></radialGradient>
+    <linearGradient id="moor" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#514251"/><stop offset=".56" stop-color="#3b313e"/><stop offset="1" stop-color="#292530"/></linearGradient>
+    <linearGradient id="slate" x2="1" y2=".75" gradientUnits="objectBoundingBox"><stop stop-color="#645567"/><stop offset=".63" stop-color="#514656"/><stop offset="1" stop-color="#3a3342"/></linearGradient>
+    <linearGradient id="gatepost" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#514350"/><stop offset=".27" stop-color="#433845"/><stop offset=".75" stop-color="#302935"/><stop offset="1" stop-color="#554653"/></linearGradient>
+    <clipPath id="moon-disc"><circle cx="355" cy="55" r="30"/></clipPath>
+    <g id="yew">
+      <path d="M-5 0c3-12 4-25 1-34l-15-16-12-4 12 2-7-13 10 13 11 8-5-15 1-11 2 12 7 13 3-20-8-16 9 11 3-12-2-9 5 9-3 13 12-10 4-10-1 11-15 16-2 16 13-9 7-17 1-9 2 11-4 12 11-8 6-10-3 11-18 16-15 10L3 0Z" fill="#2c2631"/>
+      <path d="m-20-50-10-3-7-7m34-5-6-9-8-4m27 7 7-5 4-7m-5 34 5-7m-37 2-4-7" stroke="#5d4f59" stroke-width="1.25" stroke-linecap="round"/>
+    </g>
+    <g id="tablet">
+      <path d="M-10 0v-23q0-8 5.8-9l3.2-4.5 3.2 1.5 3.2-2 3 5q6 1 6 9V0Z" fill="#29232e" stroke="#312a35"/>
+      <path d="M-10-1v-22q0-8 6.8-8l2.2-4 3.2 1 2.5-1.2 2.1 4q4 .5 4 8V-1Z" fill="url(#slate)" stroke="#8b7582" stroke-width="1"/>
+      <path d="M-7-3v-19q0-6 3.4-6l3-4 3.8 1 2.5-1.2 1.9 4.5q2.7.4 2.7 5.7" stroke="#9c8791" stroke-width=".8"/>
+      <path d="m-.6-23 1.6-2 1.8 2-1.8 2zm-4.6 7.5 11-.7m-10.1 3.2 8.4-.6m-5.4 10.2 1.3-4.4-2-2 2-2.3" stroke="#302936" stroke-width="1" stroke-linecap="round"/>
+    </g>
+    <g id="archstone">
+      <path d="m-9 0 .2-20q-.4-9 8.6-14 11.4 3 12.2 13L13-.5Z" fill="#302935" stroke="#322c38"/>
+      <path d="m-10 0 .3-20c0-6 2.9-10.1 8-13 7.4 3 10 7.7 10.6 13L10 0Z" fill="url(#slate)" stroke="#796b7b" stroke-width=".9"/>
+      <path d="m-7-4 .1-14q0-8.5 5.3-11.3 6.2 3.5 7.3 9.4m-10.7 4.2 8-.5m-6.8 3.2 6.8-.3" stroke="#998692" stroke-width=".8"/>
+    </g>
+    <g id="cross">
+      <path d="m-4 0 1-18h-7v-5l7-.3.5-7 5-.3.1 7 6.4-.3.2 5.4-6.4.4L4 0Z" fill="#675a68" stroke="#352d38" stroke-width="1.1"/>
+      <path d="m-8.2-22.1 6.3-.3.7-6.2m-1.4 12.4-.4 13.7" stroke="#a7979c" stroke-width=".85"/>
+    </g>
+    <g id="blade"><path d="m-3 0-4-6 5 4-.2-8L0-3l5.5-7-4.2 9 6-3-5 4.5Z" fill="#28222c"/></g>
+    <g id="finial" fill="#28232d"><path d="m0-5 2.1 4.1L.7 1.5V27H-.7V1.5l-1.4-2.4Z"/></g>
+    <g id="lantern"><path d="m-4-5 4-4 4 4 1 1h-10Z" fill="#302932" stroke="#9a7a6a" stroke-width=".7"/><path d="m-3.4-3.6 6.8-.3-.8 7.4-4.5.2Z" fill="#d39a6e" stroke="#42333a" stroke-width="1"/><path d="m-.8-3 .4 6m-3 1.3 7-.5" stroke="#684a44" stroke-width=".8"/></g>
+  </defs>
+  <!-- Three engraved planes carry the hill from the transmitter to the gate. -->
+  <ellipse cx="355" cy="58" rx="110" ry="85" fill="url(#aureole)"/>
+  <circle cx="355" cy="55" r="30" fill="url(#moon)"/>
+  <g clip-path="url(#moon-disc)" fill="#b8958a" opacity=".46">
+    <path d="M329 35q15 1 18-6l10 2-8 4 3 3q-9 6-14 5l-2 8-7 1ZM373 48l-4-6-6 1-3 6 8 3 1 6 3 2 6-4Zm-33 17 5-5 5 2-3 4-4 4-4-2Z"/>
+    <circle cx="365" cy="68" r="4.4"/><circle cx="350" cy="52" r="2"/><circle cx="356" cy="35" r="1.5"/>
+  </g>
+  <g fill="#675766" opacity=".8"><path d="M300 68q19-3 37-3 13-4 26-1l27 2q-38 1-49 3Z"/><path d="M349 76q22-4 43-1l25 1-42 2Z"/></g>
+  <g fill="#372f3a"><use href="#bat" transform="translate(306 39) rotate(-11) scale(.74)"/><use href="#bat" transform="translate(343 45) rotate(13) scale(.52)"/><use href="#bat" transform="translate(407 62) rotate(-8) scale(.64)"/></g>
+  <path d="M0 155q49-29 104-13 51 18 102 10 49-8 103 3 57 12 137-14 76-28 150-17 81 17 142 4 98-27 160 7 55 22 102-3v120H0Z" fill="#302936"/>
+  <g fill="#342d3b"><use href="#fir" transform="translate(400 127) scale(.97)"/><use href="#fir" transform="translate(412 128) scale(.8)"/><use href="#fir" transform="translate(508 109) scale(.85)"/><use href="#fir" transform="translate(515 108) scale(.9)"/><use href="#fir" transform="translate(662 109)"/><use href="#fir" transform="translate(672 114) scale(.79)"/><use href="#fir" transform="translate(818 111) scale(.8)"/></g>
+  <path d="M0 188q67-11 109-23 54-16 106-17 62-3 115 17 50 19 103 16 65-5 119-17 96-21 165 9 54 24 131 11 80-16 152-8v76H0Z" fill="url(#moor)"/>
+  <path d="M29 182q59-11 92-20 40-12 71-13m106 6q23 6 49 15c28 10 51 12 81 12m135-20q60-13 113-4" stroke="#776273" stroke-width="1.15" opacity=".58"/>
+  <use href="#yew" transform="translate(132 158) rotate(-7) scale(.91)"/>
+  <g transform="translate(12 -11) scale(.91)">
+  <!-- Station siding, two gables and the antenna chimney. -->
+  <path d="m176 137 34-29 35 27v49l-68 5Z" fill="url(#plaster)" stroke="#211e28" stroke-width="2"/>
+  <path d="m212 108 44-2 28 27-40 4Z" fill="#37303d"/>
+  <path d="m246 136 34-2-1 44-33 6Z" fill="#312b35"/>
+  <path d="m170 139 40-36 38 32-3 4-35-29-36 32Z" fill="#27232e" stroke="#806257" stroke-width="1.1"/>
+  <g stroke="#84695e" opacity=".52" stroke-width=".85"><path d="m180 145 60-3m-60 9 60-4m-60 10 60-4m-60 10 60-4m-61 10 61-4m-60 11 61-5m-61 11 61-5"/><path d="m218 110 11-1m-7 5 19-1m-12 5 18-1m-13 6 22-2m-15 6 24-2"/></g>
+  <path d="m249 85 27-2 1 91-27 7Z" fill="url(#plaster)" stroke="#27232d" stroke-width="1.6"/>
+  <path d="m268 84 10-1 1 91-10 2Z" fill="#342c36"/>
+  <path d="m244 85 17-31 22 28-2 4-19-23-15 25Z" fill="#2f2835" stroke="#98745c" stroke-width="1.25"/>
+  <path d="m262 62 17 21-30 2Z" fill="#413440"/><circle cx="263" cy="77" r="4.4" fill="#d69c66" stroke="#302736" stroke-width="1.1"/>
+  <path d="M263 74v3l2 1m-15 32 25-2m-25 27 26-3m-26 9 26-3m-26 13 26-3" stroke="#806759" stroke-width=".8"/>
+  <use href="#light" transform="translate(255 91) scale(1.62 1.4)"/><use href="#light" transform="translate(255 113) scale(1.62 1.4)"/>
+  <path d="M262 56V29m-9 6 18-3m-15 9 13-2m-7-10 4-9" stroke="#9b806f" stroke-width="1.45" stroke-linecap="round"/>
+  <path d="M262 33q-30 33-64 38m64-31q-24 27-64 35m-2-11 2 37m-5-29 9-2" stroke="#776579" stroke-width=".8"/>
+  <path d="M217 187v-24q-1-8-7-8t-7 8v25" fill="#221f29" stroke="#85665b"/><path d="M206 167v-4q0-5 4-5t4 5v4Z" fill="url(#brass)"/>
+  <circle cx="214" cy="175" r="1" fill="#d29c69"/><path d="m199 187 22-1 5 3-30 2Z" fill="#806659"/>
+  <use href="#light" transform="translate(183 150) scale(1.75 1.62)"/><use href="#light" transform="translate(224 147) scale(1.75 1.62)"/>
+  <use href="#light" transform="translate(206 121) scale(1.26 1.2)"/>
+    <use href="#pumpkin" transform="translate(178 175) scale(1.03)"/><use href="#pumpkin" transform="translate(191 180) scale(.73)"/>
+    <path d="m180 189 21 1 2 3-26-1m69-9 32-6-1 4-33 7" fill="#4b3d46"/>
+  </g>
+  <path d="m190 163 22-1q-10 5-2 8l10 3c14 5 2 11-8 16q-12 7 17 9l36 3-48-1q-37-2-21-12l13-7q11-6-11-11-9-3-8-7Z" fill="#857078" opacity=".45"/>
+  <g fill="none" stroke="#685864" stroke-linecap="round" stroke-width="1">
+    <path d="m160 166 17-3m-33 10 19-5m-21 8 18-5m23 6 14-4m55-9 18 3m-10 1 19 4m-13 1 13 3m13-1 7 2m-196 8 23-6m398-3 24-7m-15 9 25-7m125 6 19 6m-13-3 11 5"/>
+  </g>
+  <!-- A retaining wall follows the uneven terrace below the station's roots. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 187q35-19 72-22l15 1-2 4-17 1 2 3q-32 3-65 17Zm153-21q35 0 55 8l-1 6-11-2-3 2q-17-7-40-9Z" fill="#483b47"/>
+    <path d="M89 186q35-17 70-21h15m69 1q34 1 52 8" fill="none" stroke="#927b80" stroke-width=".9"/>
+    <path d="m96 186 12-6 11-3 12-4m-17 7 1-2m8-.5.6-2m8-3 14-3 13-1m-19 3 .7-2.7m12 .8-.8-2.3m100 3.6 10.2 2 .8-2.1m9.6 3.5 10.7 2.6m-4-1.6.8-1.8" fill="none" stroke="#857079" stroke-width=".8"/>
+    <path d="m134 163 13-2 10-5m-17 7 10-1 10-3m-38 6 10-5m-7 8 11-6" fill="none" stroke="#352d37" stroke-width="1.4"/>
+    <path d="m203 166 8 .6m-6 2.9 10 1.2m-2 2.8 8 .9m-4 2 5 .7m-8.5 4.2 5.3 1.2" fill="none" stroke="#a18a8b" opacity=".72" stroke-width="1"/>
+  </g>
+  <g fill="none" stroke="#6b5969" stroke-linecap="round" opacity=".62" stroke-width="1">
+    <path d="M24 197q19-8 39-13m-29 13 20-7m-7 7 7-2m22-8 9-4m207-3 18 5m-8-4 13 5m-6 0 8 3m26-5 18 3m13 5 9 2"/>
+    <path d="m490 187 23-7m-15 7 10-3m19-1 11-3m128-3 20 4 12 5m-17-5 11 5m87 7 19-6m-9 7 16-6m61-3 10 2m53-8 14 2"/>
+  </g>
+  <g opacity=".92"><use href="#archstone" transform="translate(307 164) rotate(6) scale(.48)"/><use href="#cross" transform="translate(322 168) rotate(-6) scale(.52)"/><use href="#tablet" transform="translate(544 164) rotate(-5) scale(.55)"/><use href="#archstone" transform="translate(569 160) rotate(7) scale(.47)"/><use href="#cross" transform="translate(598 160) scale(.55)"/><use href="#tablet" transform="translate(875 183) rotate(7) scale(.63)"/></g>
+  <path d="M0 218q58-31 141-22 71 8 126-1 58-10 127 6 65 15 138 5 107-18 178-6 96 19 189 0 51-11 101-5v57H0Z" fill="#332b38"/>
+  <path d="M0 217q54-26 117-22m137 3q49-13 102-3m186 10q89-17 139-9" stroke="#655363" opacity=".63"/>
+  <use href="#yew" transform="translate(754 202) rotate(6) scale(1.28)"/>
+  <g stroke="#28232d" stroke-width="2.1" stroke-linecap="round" fill="none">
+    <path d="M322 184q21 4 40 1m-39 5q19 4 39 2m56-3q31-4 54 .4m-52 5q26-5 52 1"/>
+  </g>
+  <g><use href="#finial" transform="translate(324 181) scale(.68)"/><use href="#finial" transform="translate(332 182) scale(.7)"/><use href="#finial" transform="translate(340 183) scale(.7)"/><use href="#finial" transform="translate(348 183) scale(.72)"/><use href="#finial" transform="translate(356 182) scale(.75)"/><use href="#finial" transform="translate(423 185) scale(.76)"/><use href="#finial" transform="translate(433 184) scale(.73)"/><use href="#finial" transform="translate(443 184) scale(.7)"/><use href="#finial" transform="translate(453 184) scale(.72)"/><use href="#finial" transform="translate(464 185) scale(.73)"/></g>
+  <!-- A low, slate-roofed family vault, with an inset quatrefoil and arched door. -->
+  <g transform="translate(617 162) rotate(-2)">
+    <path d="m-15 4 22-16 14 1 18 14-8 3-1 24-42 3Z" fill="#3e3542" stroke="#302936" stroke-width="1.3"/>
+    <path d="M-18 5 6-15l22 18-2 3-20-15-21 17Z" fill="#514552" stroke="#8f7985" stroke-width="1.2"/>
+    <path d="m7-15 15 1L40 1l-12 2Z" fill="#443a47" stroke="#766471" stroke-width=".8"/>
+    <path d="m-12 10 2 26 5-.7-.6-27Zm29-4-.3 26 5-.7.9-26Z" fill="url(#slate)" stroke="#796675" stroke-width=".8"/>
+    <path d="m-13 9 8-.8M16 5l9-.4m-37 29 9-1m18-1.6 7-.8" stroke="#9b828c" stroke-width="1.3"/>
+    <path d="M-2 32V17q0-7 8-11 8 4 9 11l-.5 14Z" fill="#26212d" stroke="#8c7581"/>
+    <path d="M1 30V17q0-5 5-8 5 3 6 8v13Z" fill="#312937" stroke="#503f50" stroke-width=".9"/>
+    <path d="m6.2 14 .2 12m-4.5-7 8.2-.5" stroke="#5f4b57" stroke-width=".8"/>
+    <path d="m-16 37 42-5 3 2-47 6Z" fill="#76616f"/>
+    <circle cx="6.5" cy=".3" r="2.7" fill="#302834" stroke="#9b848c" stroke-width=".8"/>
+  </g>
+  <!-- Swing gates follow the crest. Fine scrolls and warm watch lamps catch moonlight. -->
+  <g stroke="#29232d" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M364 202v-38l1-5 3-3 3 3 1 4v40zm47 2v-40l1-4 4-2 3 2 2 4v40Z" fill="url(#gatepost)" stroke-width="1.5"/>
+    <path d="m362 164 11-.4m36.5 1.5 12-.7m-58.7 36 11-.9m36.5 1.4 12-.3" stroke="#77616c" stroke-width="1.7"/>
+    <path d="M374 170q8 8 16 12l-1 22m4-23q8-4 16-11m-35 23 15 2m5 .4 15-3m-35-13 15 7m6-1q6-2 14-7m-31 21v-25m5 24v-19m14 21v-19m6 20v-25" fill="none" stroke-width="1.4"/>
+    <path d="M374 169q4 1 5 4-3 1-4-1m30 2q1-3 4-4m-14 14q4-5 5-2 1 2-2 3" stroke="#806a77" stroke-width=".9"/>
+  </g>
+  <use href="#lantern" transform="translate(367.4 154.2) scale(.85)"/><use href="#lantern" transform="translate(416 155.9) scale(.87)"/>
+  <path d="M0 230q69-20 146-15 77 5 147 1 85-7 145 3 66 9 138 3 113-15 187-4 90 12 152-1l85-8v43H0Z" fill="#211d27"/>
+  <g>
+    <use href="#archstone" transform="translate(88 219) rotate(-9) scale(.73)"/>
+    <use href="#tablet" transform="translate(140 216) rotate(-8) scale(.88)"/>
+    <use href="#cross" transform="translate(160 216) rotate(6) scale(.7)"/>
+    <use href="#tablet" transform="translate(278 216) rotate(7) scale(.88)"/>
+    <use href="#archstone" transform="translate(300 214) rotate(-9) scale(.71)"/>
+    <use href="#cross" transform="translate(467 223) rotate(-6) scale(.85)"/>
+    <use href="#tablet" transform="translate(492 225) rotate(4) scale(1.04)"/>
+    <use href="#archstone" transform="translate(633 216) rotate(-8) scale(.95)"/>
+    <use href="#cross" transform="translate(655 217) rotate(5) scale(.74)"/>
+    <use href="#tablet" transform="translate(805 224) rotate(-9) scale(.97)"/>
+    <use href="#archstone" transform="translate(904 217) rotate(8) scale(.83)"/>
+  </g>
+  <g fill="#584c5a"><path d="m131 215 20-1 1 2-24 2zm138 1 18-2 3 2-23 2zm215 8 20-1 2 2-24 2zm139-8 22-1 2 2-25 1Z"/></g>
+  <g><use href="#blade" transform="translate(122 217)"/><use href="#blade" transform="translate(288 218) scale(.84)"/><use href="#blade" transform="translate(474 224)"/><use href="#blade" transform="translate(626 218)"/><use href="#blade" transform="translate(810 225) scale(.88)"/></g>
+  <path d="M0 240q109-15 209-8 62 4 144 1 79-3 133 3 76 8 157 0 106-11 190-2 75 10 167-3v21H0Z" fill="#16141c"/>
+</svg>

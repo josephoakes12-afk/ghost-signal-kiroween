@@ -1,0 +1,73 @@
+/* Standalone legal pages share the game's Spectral identity, without its runtime. */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/assets/fonts/space-grotesk-latin.woff2") format("woff2");
+}
+:root {
+  color-scheme: dark;
+  font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text, #f1eddf);
+  background: var(--bg, #141917);
+  font-synthesis: none;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; }
+a { color: var(--accent, #dab675); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { color: var(--text, #f1eddf); }
+a:focus-visible { outline: 2px solid var(--accent, #dab675); outline-offset: 5px; border-radius: 2px; }
+.skip-link { position: fixed; top: 12px; left: 16px; z-index: 2; padding: 10px 16px; background: var(--bg, #141917); transform: translateY(-180%); }
+.skip-link:focus { transform: translateY(0); }
+.legal-header, .legal-content, .legal-footer { width: min(100% - 48px, 680px); margin-inline: auto; }
+.legal-header { padding-block: 32px 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.legal-brand { display: inline-flex; align-items: center; min-height: 44px; gap: 12px; color: var(--text, #f1eddf); text-decoration: none; font-size: 14px; letter-spacing: .02em; }
+.legal-brand img { width: 28px; height: 28px; }
+.legal-back { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: 13px; text-decoration: none; }
+.legal-content { flex: 1; padding-bottom: 56px; }
+.legal-content h1 { margin: 0; font: 400 clamp(46px, 8vw, 64px)/1.1 "Instrument Serif", Georgia, serif; letter-spacing: -.025em; }
+.legal-updated { margin: 14px 0 0; color: var(--muted, #b4baaf); font-size: 12px; }
+.legal-intro { margin: 32px 0 0; font-size: 18px; line-height: 1.6; }
+.legal-content section { margin-top: 36px; }
+.legal-content h2 { margin: 0 0 12px; font: 400 29px/1.2 "Instrument Serif", Georgia, serif; }
+.legal-content p { margin: 12px 0 0; }
+.legal-content p, .legal-content li, .legal-content dd { overflow-wrap: anywhere; }
+.legal-content ul { margin: 12px 0 0; padding-left: 23px; }
+.legal-content li + li { margin-top: 10px; }
+.legal-content strong, .legal-content dt { font-weight: 500; }
+.legal-storage { margin: 16px 0 0; }
+.legal-storage > div { padding-block: 14px; border-bottom: 1px solid var(--rule, #3d4840); }
+.legal-storage > div:first-child { padding-top: 0; }
+.legal-storage dt { color: var(--text, #f1eddf); }
+.legal-storage dd { margin: 4px 0 0; color: var(--muted, #b4baaf); font-size: 14px; }
+.legal-contact { font-style: normal; margin-top: 12px; }
+.legal-footer { padding-block: 24px 32px; color: var(--muted, #b4baaf); text-align: center; font-size: 12px; }
+.legal-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
+.legal-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.legal-footer p { margin: 6px 0 0; }
+@media (max-width: 420px) {
+  .legal-header, .legal-content, .legal-footer { width: calc(100% - 40px); }
+  .legal-header { padding-block: 20px 40px; gap: 12px; }
+  .legal-brand { gap: 8px; font-size: 12px; }
+  .legal-brand img { width: 24px; height: 24px; }
+  .legal-back { font-size: 12px; }
+  .legal-intro { font-size: 17px; }
+}
+@media print {
+  :root { color: #111; background: #fff; }
+  .legal-header, .legal-content, .legal-footer { width: 100%; }
+  .legal-back, .skip-link, .legal-brand img { display: none; }
+  .legal-brand, a, .legal-updated, .legal-footer, .legal-storage dt, .legal-storage dd { color: #111; }
+  .legal-header { padding: 0 0 24px; }
+  .legal-content section { break-inside: avoid; }
+}

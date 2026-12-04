@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Ghost Signal</title>
+  <desc id="desc">An open spectral arch carrying three amber signal bars.</desc>
+  <path d="M34 101V51C34 33.3 47.4 19 64 19s30 14.3 30 32v50L84 94l-10 7-10-7-10 7-10-7-10 7Z" stroke="#f1eddf" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M48 57v14m16-25v36m16-25v14" stroke="#dab675" stroke-width="4" stroke-linecap="round"/>
+</svg>

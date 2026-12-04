@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 22" fill="none">
+<defs><linearGradient id="botanical-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#abc09e"/><stop offset=".42" stop-color="#789778"/><stop offset="1" stop-color="#425f50"/></linearGradient><radialGradient id="botanical-berry" cx="32%" cy="25%" r="75%"><stop stop-color="#d7a18a"/><stop offset=".45" stop-color="#b67d74"/><stop offset="1" stop-color="#8b5e59"/></radialGradient></defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 16C38 1 64 22 104 11S148 5 177 9" stroke="#405e4e" stroke-width="1"/>
+<path d="M3 16C38 1 64 22 104 11S148 5 177 9" stroke="#b6bc85" stroke-opacity=".38" stroke-width="0.3" transform="translate(-.35 -.35)"/>
+<g fill="url(#botanical-leaf)" stroke="#7f9c80" stroke-width=".45"><path d="M26 10.5C24.9 7.4 20.5 1.8 15 1C17.8 6 23.1 9.6 26 10.5Z"/><path d="M29 10.4C25.7 11.1 19.5 14.7 18 20C23.4 17.9 27.7 13.1 29 10.4Z"/><path d="M49 11.7C51.7 10.7 56.2 6.9 56 2C51.8 4.4 49.4 9.1 49 11.7Z"/><path d="M80 14.3C76.9 14.3 71 16.3 69 21C74.1 20.2 78.5 16.6 80 14.3Z"/><path d="M113 8.6C115.9 8.4 121.1 5.7 122 1C117.4 2.3 113.9 6.3 113 8.6Z"/><path d="M139 4.4C140.4 8 145.6 14.3 152 15C148.6 9.3 142.4 5.3 139 4.4Z"/><path d="M157 5.7C160.2 6.6 167.3 6.1 171 2C165.3 1.5 159.3 3.9 157 5.7Z"/></g>
+<path d="M26 10.5Q20.8 5.6 16 1.9 M29 10.4Q23.4 14.8 19 19.1 M49 11.7Q52.7 7.1 55.4 2.9 M80 14.3Q74.4 17.3 70 20.4 M113 8.6Q117.6 5.2 121.2 1.7 M139 4.4Q145.1 9.9 150.8 14 M157 5.7Q164 4.3 169.7 2.3" stroke="#d1dac4" stroke-opacity=".48" stroke-width=".35"/>
+<g fill="url(#botanical-berry)" stroke="#865d56" stroke-width=".3"><circle cx="42" cy="10" r="1.55"/><circle cx="44.5" cy="12.3" r="1.2"/></g><circle cx="100" cy="12" r="1" fill="#e1c58b"/><circle cx="41.5" cy="9.5" r=".4" fill="#f4e2ba"/>
+</g></svg>

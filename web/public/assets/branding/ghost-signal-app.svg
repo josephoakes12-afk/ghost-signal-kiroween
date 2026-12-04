@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Ghost Signal</title>
+  <desc id="desc">A cream spectral arch and amber transmission on a deep green tile.</desc>
+  <rect width="128" height="128" rx="28" fill="#141917"/>
+  <path d="M37 98V53c0-16 12.1-29 27-29s27 13 27 29v45l-9-6-9 6-9-6-9 6-9-6-9 6Z" stroke="#f1eddf" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M49 58v12m15-22v32m15-22v12" stroke="#dab675" stroke-width="4" stroke-linecap="round"/>
+</svg>

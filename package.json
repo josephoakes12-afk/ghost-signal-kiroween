@@ -1,0 +1,31 @@
+{
+  "name": "ghost-signal",
+  "version": "0.1.0",
+  "description": "A daily cryptogram carried by sound — Kiroween Resurrection",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "build:web": "npm run build && node dist/scripts/make-practice-wav.js && node dist/scripts/make-welcome-wav.js && node scripts/build-web.mjs && node dist/scripts/build-share-images.js && node scripts/fingerprint-assets.mjs",
+    "test": "npm run build:web && node --test test/judge-preview.test.mjs dist/test/crc-vector.test.js dist/test/round-trip.test.js dist/test/generated-round-trip.test.js dist/test/fixture.test.js dist/test/reject-wav.test.js dist/test/reject-silence.test.js dist/test/reject-corrupt.test.js dist/test/reject-bounds.test.js dist/test/reject-malformed.test.js dist/test/odd-chunk.test.js dist/test/fresh-process.test.js dist/test/subarray-offset.test.js dist/test/noise-payload.test.js dist/test/puzzle.test.js dist/test/transmission-pcm.test.js dist/test/tutorial.test.js dist/test/puzzle-input.test.js dist/test/sound-preference.test.js dist/test/page-transition.test.js dist/test/own-result-presentation.test.js dist/test/player-avatar.test.js dist/test/backend-domain.test.js dist/test/frontend-client.test.js dist/test/puzzle-authoring.test.js",
+    "dev": "npm run build:web && node scripts/judge-preview.mjs",
+    "preview": "node scripts/judge-preview.mjs",
+    "encode": "node dist/scripts/codec-cli.js encode",
+    "decode": "node dist/scripts/codec-cli.js decode",
+    "review:puzzles": "npm run build && node dist/scripts/review-puzzles.js"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "22.15.21",
+    "esbuild": "0.28.2",
+    "typescript": "5.8.3"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.0",
+    "@supabase/supabase-js": "2.119.0",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/speed-insights": "2.1.0",
+    "obscenity": "0.4.6",
+    "postgres": "4.1.0"
+  }
+}

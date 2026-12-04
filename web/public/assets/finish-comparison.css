@@ -1,0 +1,148 @@
+/* Personal results and the public board use the active game's ink and artwork. */
+.finish-comparison {
+  --fc-ink: var(--seasonal-chart, var(--muted));
+  container-type: inline-size;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--text);
+}
+.finish-comparison[hidden] { display: none; }
+/* Both destinations use the same chart measure, including the mobile tool
+   page gutters. The elapsed times and avatars then keep their natural size. */
+#results-comparison { max-width: min(550px, calc(100vw - 36px)); }
+.finish-comparison :is(p, ul) { margin: 0; padding: 0; }
+.finish-comparison .fc-performance { display: flex; align-items: center; flex-direction: column; gap: 11px; min-width: 0; }
+.finish-comparison .fc-label, .finish-comparison .fc-detail, .finish-comparison .fc-strip-title,
+.finish-comparison .fc-standing {
+  font: 400 14px/1.45 "Space Grotesk", sans-serif;
+  color: var(--muted);
+}
+.finish-comparison .fc-time, .finish-comparison .fc-peer-time {
+  display: block;
+  font: 400 clamp(72px, 21cqi, 150px)/.95 "Instrument Serif", Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.042em;
+  color: var(--text);
+}
+.finish-comparison[data-comparison-kind="solo"] .fc-time {
+  margin-block: -4px 3px;
+  max-width: 100%;
+}
+.finish-comparison .fc-note {
+  margin: 16px auto 0;
+  font: italic 400 clamp(22px, 4.4cqi, 30px)/1.2 "Instrument Serif", Georgia, serif;
+  color: var(--text);
+}
+.finish-comparison .fc-standing { margin: 14px auto 0; }
+.finish-comparison .fc-pulse { width: 106px; height: 16px; color: var(--accent); opacity: .8; }
+.finish-comparison .fc-pulse path { stroke: currentColor; stroke-width: 1.15; fill: none; }
+.finish-comparison .fc-lives { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 20px; color: var(--accent); }
+.finish-comparison .fc-life {
+  display: block; width: 19px; height: 16px; background-color: currentColor;
+  --fc-glyph: linear-gradient(currentColor, currentColor) left 16% center / 13% 44% no-repeat,
+    linear-gradient(currentColor, currentColor) center / 13% 100% no-repeat,
+    linear-gradient(currentColor, currentColor) right 16% center / 13% 60% no-repeat;
+  -webkit-mask: var(--fc-glyph); mask: var(--fc-glyph);
+}
+html[data-theme="halloween"] .finish-comparison .fc-life { --fc-glyph: url("/assets/seasonal/bat-mark.svg") center / contain no-repeat; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .finish-comparison .fc-life { --fc-glyph: url("/assets/seasonal/snowflake.svg") center / contain no-repeat; }
+.finish-comparison .fc-life.spent { opacity: .32; transform: scale(.62); }
+.finish-comparison .fc-spacer { visibility: hidden; }
+.finish-comparison .fc-avatar { display: inline-flex; justify-content: center; }
+.finish-comparison .fc-avatar svg { display: block; width: 50px; height: 50px; }
+.finish-comparison .fc-strip { width: min(100%, 600px); margin: 0 auto; }
+.finish-comparison .fc-players { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); list-style: none; margin: 16px 0 0; }
+.finish-comparison .fc-player { display: grid; justify-items: center; align-content: start; min-width: 0; padding: 0 3px; color: var(--fc-ink); }
+.finish-comparison .fc-name {
+  display: block; max-width: 100%; overflow-wrap: anywhere; line-height: 1.25;
+  font-size: clamp(12px, 2.4cqi, 17px); font-weight: 500;
+}
+.finish-comparison .fc-peer-time { font-size: clamp(29px, 8cqi, 65px); color: inherit; margin: 2px 0 6px; }
+.finish-comparison .fc-strip[data-count="2"] .fc-peer-time { font-size: clamp(38px, 10cqi, 82px); }
+.finish-comparison .fc-strip[data-count="2"] .fc-avatar svg { width: clamp(45px, 10cqi, 64px); height: auto; aspect-ratio: 1; }
+.finish-comparison .fc-player[data-you] { color: var(--accent); }
+.finish-comparison .fc-player .fc-lives { gap: 3px; height: 12px; margin: 0 0 6px; }
+.finish-comparison .fc-player .fc-life { width: 14px; height: 12px; }
+.finish-comparison .fc-peer-detail { color: var(--muted); font-size: 11px; line-height: 1.3; padding-top: 3px; }
+.finish-comparison .fc-dial { display: block; width: 100%; height: 20px; overflow: visible; }
+.finish-comparison .fc-axis, .finish-comparison .fc-leader, .finish-comparison .fc-marker-stem {
+  fill: none; stroke: var(--fc-ink); stroke-width: 1; vector-effect: non-scaling-stroke;
+}
+.finish-comparison .fc-axis { opacity: .65; }
+.finish-comparison .fc-leader { opacity: .35; }
+.finish-comparison .fc-leader.fc-own { stroke: var(--accent); opacity: .65; }
+.finish-comparison .fc-points { position: relative; height: 0; }
+.finish-comparison .fc-row-track { display: none; }
+.finish-comparison .fc-dot {
+  position: absolute; top: -5px; width: 7px; height: 7px; transform: translate(-50%, -50%);
+  box-sizing: border-box; border-radius: 50%; background: var(--fc-ink);
+}
+.finish-comparison .fc-dot[data-you] { background: var(--accent); }
+.finish-comparison .fc-spread { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 30px; }
+.finish-comparison .fc-spread .fc-time { font-size: clamp(52px, 12cqi, 86px); }
+.finish-comparison .fc-spread .fc-performance { flex: 1 1 160px; }
+.finish-comparison .fc-distribution { flex: 2 1 260px; min-width: 0; max-width: 560px; text-align: left; }
+.finish-comparison .fc-chart-title { font: 400 clamp(26px, 5cqi, 42px)/1.12 "Instrument Serif", Georgia, serif; color: var(--text); }
+.finish-comparison .fc-distribution .fc-label { margin-top: 3px; font-size: 13px; }
+.finish-comparison .fc-histogram { display: block; width: 100%; height: auto; max-height: 156px; margin-top: 5px; overflow: visible; }
+.finish-comparison .fc-bar { fill: var(--fc-ink); fill-opacity: .58; }
+.finish-comparison .fc-tick, .finish-comparison .fc-marker-label { font: 13px "Space Grotesk", sans-serif; fill: var(--muted); }
+.finish-comparison .fc-marker-label { fill: var(--accent); }
+.finish-comparison .fc-marker { stroke: var(--accent); stroke-width: 2; fill: var(--bg); }
+.finish-comparison .fc-marker-stem { stroke: var(--accent); opacity: .65; stroke-dasharray: 2 4; }
+#community-table-wrap > summary#community-total {
+  width: fit-content; box-sizing: border-box; min-height: 44px; padding-block: 12px;
+  cursor: pointer; color: var(--accent); font-size: 12px;
+}
+#community-table-wrap > summary::after, #results-invite > summary::after {
+  content: ''; display: inline-block; width: .45em; height: .45em; margin-left: .65em;
+  vertical-align: .18em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+#community-table-wrap[open] > summary::after, #results-invite[open] > summary::after { vertical-align: -.05em; transform: rotate(225deg); }
+#community-table-wrap[open] > summary#community-total { color: var(--text); }
+#community-table-wrap > summary#community-total:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@container (max-width: 470px) {
+  .fc-strip:is([data-count="4"],[data-count="5"]) .fc-players {
+    grid-auto-flow: row; grid-template-columns: 34px minmax(58px,1fr) minmax(44px,.85fr) max-content; gap: 12px 8px;
+  }
+  .fc-strip:is([data-count="4"],[data-count="5"]) .fc-player {
+    grid-column: 1/-1; grid-template-columns: 34px minmax(58px,1fr) minmax(44px,.85fr) 7ch;
+    grid-template-columns: subgrid; column-gap: 8px;
+    text-align: left; align-items: center; justify-items: start;
+  }
+  .fc-strip:is([data-count="4"],[data-count="5"]) .fc-avatar { grid-column: 1; grid-row: 1; }
+  .fc-strip:is([data-count="4"],[data-count="5"]) .fc-avatar svg { width: 34px; height: 34px; }
+  .fc-strip:is([data-count="4"],[data-count="5"]) .fc-name { grid-column: 2; grid-row: 1; }
+  .fc-strip:is([data-count="4"],[data-count="5"]) .fc-peer-time { grid-column: 4; grid-row: 1; font-size: 27px; margin: 0; }
+  .fc-strip:is([data-count="4"],[data-count="5"]) .fc-peer-detail { grid-column: 2 / -1; grid-row: 2; }
+  .fc-strip:is([data-count="4"],[data-count="5"]) :is(.fc-dial, .fc-points) { display: none; }
+  .finish-comparison .fc-row-track {
+    display: block; position: relative; grid-column: 3; grid-row: 1; width: 100%; height: 1px; background: var(--rule);
+  }
+  .finish-comparison .fc-row-track .fc-dot { top: 50%; }
+  .finish-comparison .fc-spread { gap: 18px; }
+  .finish-comparison .fc-distribution { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not([data-motion="reduced"]) .finish-comparison > :is(.fc-performance, .fc-strip, .fc-spread) {
+    animation: fc-arrive 280ms ease-out both;
+  }
+  body:not([data-motion="reduced"]) .finish-comparison .fc-bar {
+    transform-box: fill-box; transform-origin: center bottom;
+    animation: fc-bars 330ms ease-out backwards;
+  }
+}
+@keyframes fc-arrive { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes fc-bars { from { transform: scaleY(.08); } to { transform: scaleY(1); } }
+/* Navigation already animates the panel. Give the first solved reveal its
+   own chart entrance; keep confirmed standings steady when switching views. */
+:is(#leaderboard-dialog, #results-view[data-returning-result]) .finish-comparison :is(.fc-performance, .fc-strip, .fc-spread, .fc-bar) {
+  animation: none;
+}
+@media (forced-colors: active) {
+  .finish-comparison .fc-life, .finish-comparison .fc-dot { forced-color-adjust: none; background-color: CanvasText; }
+  .finish-comparison .fc-dot[data-you] { background-color: Highlight; }
+  .finish-comparison .fc-bar { fill: CanvasText; }
+  .finish-comparison .fc-marker { fill: Canvas; stroke: Highlight; }
+}

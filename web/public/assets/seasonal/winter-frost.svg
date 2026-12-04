@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="winter-leaf" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#dfebe6"/><stop offset=".42" stop-color="#a5c4cf"/><stop offset="1" stop-color="#597d94"/></linearGradient>
+    <radialGradient id="winter-bud" cx=".32" cy=".27" r=".75"><stop stop-color="#f4f3e4"/><stop offset=".45" stop-color="#d3e5e6"/><stop offset="1" stop-color="#8aabbc"/></radialGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-7 213C7 175 3 140 27 105S82 69 103 39 148 9 201-8M-9 112C18 80 32 65 62 55S127 46 171 18" stroke="#7395aa" stroke-width="1.65"/>
+    <path d="M-5 212C9 175 5 141 29 106S84 70 105 40 149 10 202-7M-7 111C20 80 34 66 63 56S128 47 172 19" stroke="#d6e5e6" stroke-opacity=".5" stroke-width=".5"/>
+    <path d="M5 179q19-7 27-25M10 155q-9-14-7-28M20 120q23 0 34-15M37 93Q31 71 35 57M64 73q25 2 38-10M87 56q-4-17 4-30M113 32q24 6 41-4M137 37q14 12 30 11M44 61q-3-15 4-27M17 83Q4 80-3 69" stroke="#91b2c2" stroke-width=".85"/>
+    <g fill="url(#winter-leaf)" stroke="#9bb9c5" stroke-width=".5">
+      <path d="M12 164C19 153 29 149 33 154C30 164 21 170 12 164Z"/>
+      <path d="M11 145C2 140-1 129 3 124C12 129 16 138 11 145Z"/>
+      <path d="M29 111C35 99 47 96 53 101C48 111 38 116 29 111Z"/>
+      <path d="M39 91C30 84 28 73 33 69C42 76 44 84 39 91Z"/>
+      <path d="M66 73C73 62 84 57 91 61C86 72 76 78 66 73Z"/>
+      <path d="M96 47C87 40 87 29 92 25C100 31 102 40 96 47Z"/>
+      <path d="M111 33C121 25 133 25 137 31C130 38 120 39 111 33Z"/>
+      <path d="M139 39C152 35 163 39 166 46C156 51 146 47 139 39Z"/>
+      <path d="M49 51C43 43 44 33 50 30C56 38 55 46 49 51Z"/>
+    </g>
+    <g stroke="#ecf2e8" stroke-opacity=".55" stroke-width=".55"><path d="M14 163q9-3 16-8m-18-12q-5-8-8-16M31 110q11-2 19-8M39 88l-5-16m35 0q9-2 19-9m7-19-3-16m22 5 20-2m8 10 21 4M49 48l1-15"/></g>
+    <path d="M26 160q2-5 6-6m67-92q2-5 7-7m52-11 7 3" stroke="#b7ccd3" stroke-width=".6"/>
+    <g fill="url(#winter-bud)" stroke="#aac3cb" stroke-width=".35"><circle cx="32" cy="153" r="2"/><circle cx="35.5" cy="155.5" r="1.6"/><circle cx="105" cy="56" r="1.9"/><circle cx="166" cy="47" r="1.7"/></g>
+    <g fill="#f1dfb7" opacity=".65"><circle cx="23" cy="121" r=".7"/><circle cx="119" cy="29" r=".65"/></g>
+  </g>
+</svg>

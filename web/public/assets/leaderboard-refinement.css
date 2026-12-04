@@ -1,0 +1,26 @@
+/* Scoped to the station's Leaderboard view; the puzzle/results presenters stay intact. */
+#leaderboard-dialog .community-panel { padding-top: 0; }
+#leaderboard-dialog .community-rule { max-width: none; margin: 0 0 24px; font-size: 11px; line-height: 1.65; color: var(--muted); }
+#leaderboard-dialog .community-total { margin: 0 0 15px; font-size: 10px; color: var(--muted); }
+#leaderboard-dialog .community-empty { display: flex; min-height: 176px; padding: 20px 0 28px; flex-direction: column; align-items: center; justify-content: center; }
+#leaderboard-dialog .community-empty[hidden] { display: none; }
+#leaderboard-dialog .community-empty-signal { display: block; width: min(210px,70%); height: 56px; color: #91a485; }
+#leaderboard-dialog .community-empty-signal path { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; opacity: .65; }
+#leaderboard-dialog .community-empty p { margin: 13px 0 0; color: var(--muted); font: 400 24px/1.25 "Instrument Serif",Georgia,serif; }
+#leaderboard-dialog .community-participation-note:empty { display: none; }
+@media (max-width: 520px) {
+  #leaderboard-dialog .community-rule { margin-bottom: 20px; }
+  #leaderboard-dialog .community-empty { min-height: 160px; }
+}
+
+/* A saved personal finish is visible even when there are no public entries. */
+#game .community-your-result .community-row { display: table-row; }
+#leaderboard-dialog .community-your-result { margin-top: 20px; padding-top: 19px; border-top-color: var(--rule); }
+#leaderboard-dialog .community-own-heading { margin: 0 0 18px; color: var(--accent); font-size: 12px; line-height: 1.6; }
+#leaderboard-dialog .community-own-table { width: 100%; }
+#leaderboard-dialog .community-personal { display: block; margin: 3px 0 0 43px; color: var(--muted); font-size: 9px; font-weight: 400; }
+#leaderboard-dialog .community-participation-note { margin-top: 15px; font-size: 11px; line-height: 1.7; }
+
+#leaderboard-dialog .community-imported { display: block; margin-left: 43px; color: var(--muted); font-size: 9px; }
+#leaderboard-dialog .community-own-actions { display: flex; gap: 18px; margin-top: 12px; }
+#leaderboard-dialog .community-own-actions .text-button { padding-inline: 0; color: var(--accent); }

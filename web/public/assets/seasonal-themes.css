@@ -1,0 +1,570 @@
+/* Additive seasonal skin. No matching theme attribute = the approved Original theme.
+   Original artwork: seasonal/listening-hut.svg reuses the exact house-study paths.
+   Scene contract: one aria-hidden, inert .seasonal-scene, directly inside body,
+   with .seasonal-corner-left/right and twelve .seasonal-flake children in .seasonal-flurries.
+   The normal-flow footer village owns the interactive listening hut and snow ground. */
+html[data-theme="halloween"] {
+  --bg: #19161f;
+  --text: #f4e9d9;
+  --muted: #c6b7be;
+  --rule: #574953;
+  --accent: #efb17b;
+  --seasonal-warm: #f2bd88;
+  --seasonal-surface: #28232e;
+  --seasonal-raised: #342b36;
+  --seasonal-field: #92808c;
+  --seasonal-locked: #deccba;
+  --seasonal-disabled: #786774;
+  --seasonal-chart: #cab1c7;
+  --seasonal-accent-rgb: 239, 177, 123;
+  --seasonal-accent-hover: #ffd09d;
+  --seasonal-corner: url("/assets/seasonal/nocturne-corner.svg");
+  --seasonal-corner-opacity: .9;
+}
+html[data-theme="winter"] {
+  --bg: #101c2c;
+  --text: #f2f5f1;
+  --muted: #adbfcb;
+  --rule: #3d5364;
+  --accent: #b8d9e8;
+  --seasonal-warm: #e2be79;
+  --seasonal-surface: #172638;
+  --seasonal-raised: #203348;
+  --seasonal-field: #788d9e;
+  --seasonal-locked: #c9d6df;
+  --seasonal-disabled: #576575;
+  --seasonal-chart: #8ab5c6;
+  --seasonal-accent-rgb: 184, 217, 232;
+  --seasonal-accent-hover: #cee8f2;
+  --seasonal-corner: url("/assets/seasonal/winter-frost.svg");
+  --seasonal-corner-opacity: .48;
+  --seasonal-foliage-filter: saturate(.35) hue-rotate(45deg) brightness(1.3);
+}
+html[data-theme="christmas"] {
+  --bg: #14251f;
+  --text: #f3eedf;
+  --muted: #b5c3b3;
+  --rule: #3d5547;
+  --accent: #e2be79;
+  --seasonal-warm: #e2be79;
+  --seasonal-surface: #1b3028;
+  --seasonal-raised: #263e32;
+  --seasonal-field: #819580;
+  --seasonal-locked: #d0d9c9;
+  --seasonal-disabled: #5c6b60;
+  --seasonal-chart: #a7bf9f;
+  --seasonal-accent-rgb: 226, 190, 121;
+  --seasonal-accent-hover: #edd09a;
+  --seasonal-corner: url("/assets/seasonal/christmas-garland.svg");
+  --seasonal-corner-opacity: .7;
+  --seasonal-foliage-filter: none;
+}
+
+
+/* Edge details are a separate clipped paint layer, never a content overlay.
+   Isolation changes no sizing, scroll container, input target or motion timing. */
+.seasonal-scene { display: none; }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) body { isolation: isolate; }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .seasonal-scene {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.seasonal-scene > span { position: absolute; display: block; background-repeat: no-repeat; background-size: contain; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) :is(.seasonal-corner-left, .seasonal-corner-right) {
+  top: 0;
+  width: clamp(100px, 18vw, 250px);
+  height: clamp(100px, 18vw, 250px);
+  background-image: var(--seasonal-corner);
+  opacity: var(--seasonal-corner-opacity);
+}
+.seasonal-corner-left { left: 0; }
+.seasonal-corner-right { right: 0; transform: scaleX(-1); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) body:not([data-page-view="daily"]):not([data-page-view="past-games"]) .seasonal-scene { opacity: .42; }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) body:not([data-arrival="ready"]) .seasonal-scene { visibility: hidden; }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) body[data-daily-state="loading"] .seasonal-scene { visibility: hidden; }
+
+/* Recolour the existing controls, rather than introducing new boxes or layout. */
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .station-tool-label,
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .station-select-options {
+  background: var(--seasonal-surface);
+  border-color: var(--rule);
+}
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .station-select-option[data-active="true"] {
+  background-color: rgba(var(--seasonal-accent-rgb), .08);
+  outline-color: rgba(var(--seasonal-accent-rgb), .42);
+}
+html[data-theme="halloween"] .station-tools { --rail-highlight: rgba(var(--seasonal-accent-rgb), .055); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) #hints-button:is([data-exhausted="true"], :disabled) { color: var(--seasonal-disabled); background: transparent; }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .station-setting-row input:not(:checked) { background: var(--seasonal-raised); border-color: var(--seasonal-field); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .station-setting-row input::before { background: var(--seasonal-locked); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .station-setting-row input:checked::before { background: var(--bg); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .station-setting-row select { border-bottom-color: var(--seasonal-field); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .station-setting-row select option { background: var(--seasonal-surface); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) dialog { background: var(--seasonal-surface); border-color: var(--rule); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) dialog::backdrop { background: #070d16c4; }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .button.primary { color: var(--bg); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .button.primary { background: linear-gradient(145deg, #ffffff1a, #ffffff00 60%), var(--accent); box-shadow: inset 0 1px 0 #fff3, 0 3px 14px #0000000a; }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .button.primary:hover:not(:disabled) { background: var(--seasonal-accent-hover); border-color: var(--seasonal-accent-hover); }
+
+/* Preserve the green/red feedback rules and their exact state priority. */
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .answer-input { border-bottom-color: var(--seasonal-field); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .answer-input::selection { background: rgba(var(--seasonal-accent-rgb), .24); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .letter-cell.selected .answer-input { background: linear-gradient(transparent 65%, rgba(var(--seasonal-accent-rgb), .05)); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .letter-cell.is-current .answer-input { background: linear-gradient(transparent 45%, rgba(var(--seasonal-accent-rgb), .075)); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .letter-cell.locked:not(.hinted):not([data-feedback="correct"]):not([data-feedback="incorrect"]) .answer-input { color: var(--seasonal-locked); -webkit-text-fill-color: var(--seasonal-locked); border-color: var(--rule); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .letter-cell[data-feedback="correct"] .answer-input { color: var(--success); -webkit-text-fill-color: var(--success); border-bottom-color: var(--success); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .letter-cell[data-feedback="incorrect"] .answer-input { color: var(--error); -webkit-text-fill-color: var(--error); border-bottom-color: var(--error); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) :is(.account-field input, .station-name-line):not(:focus-within):not([aria-invalid="true"]) { border-bottom-color: var(--seasonal-field); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .station-name-line input::placeholder { color: var(--muted); opacity: .6; }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .account-legal a { text-decoration-color: var(--seasonal-field); }
+
+/* Keep the real signal and cohort graphs; only their palette changes. */
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .receiver-stage::before { background: radial-gradient(ellipse at 50% 44%, rgba(var(--seasonal-accent-rgb), .07), transparent 64%); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .resolution-signal-band { filter: drop-shadow(0 0 3px rgba(var(--seasonal-accent-rgb), .15)); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .resolution-unlock-sweep { box-shadow: 0 0 15px 3px rgba(var(--seasonal-accent-rgb), .2); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .letter-hint { border-color: rgba(var(--seasonal-accent-rgb), .2); background: rgba(var(--seasonal-accent-rgb), .035); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) #leaderboard-dialog .community-empty-signal { color: var(--seasonal-chart); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .community-your-result { border-top-color: rgba(var(--seasonal-accent-rgb), .25); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .activity-signal { color: var(--seasonal-chart); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .station-week [data-active="true"] .activity-signal { color: var(--accent); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .toast { background: var(--seasonal-surface); border-color: var(--seasonal-field); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .toast[data-kind="success"] { --toast-color: var(--success); }
+html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) .toast[data-kind="error"] { --toast-color: var(--error); border-color: #f1b0a680; }
+
+@media (max-width: 620px) {
+  html:is([data-theme="winter"], [data-theme="christmas"], [data-theme="halloween"]) :is(.seasonal-corner-left, .seasonal-corner-right) { width: 94px; height: 94px; opacity: calc(var(--seasonal-corner-opacity) * .65); }
+}
+/* This new preference alone wraps in every theme, including Original and the
+   native-select fallback. Existing sound, motion and other rows are unchanged. */
+@media (max-width: 420px) {
+  #settings-dialog .theme-setting-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  #settings-dialog .theme-setting-row :is(#theme-preference, .station-select, .station-select-trigger) { width: 100%; min-width: 0; max-width: 100%; flex-basis: auto; }
+  #settings-dialog .theme-setting-row .station-select-value { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (forced-colors: active) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-scene { display: none; }
+}
+
+/* The listening station belongs to a small snowy world. All scenery is separate
+   from the receiver, real waveform, editable letters and public result data. */
+html[data-theme="winter"] { --seasonal-pine: #89aeb4; --seasonal-wire: #76969c; }
+html[data-theme="christmas"] { --seasonal-pine: #8eaa7c; --seasonal-wire: #78916e; }
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.seasonal-corner-left, .seasonal-corner-right) { width: clamp(130px, 20vw, 300px); height: clamp(130px, 20vw, 300px); }
+html[data-theme="christmas"] .seasonal-corner-left,
+html[data-theme="christmas"] .seasonal-corner-right { opacity: .9; }
+
+/* A few flakes drift at the edges. The middle of the puzzle remains clear. */
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-flurries { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, #000, #0000 23%, #0000 77%, #000); mask-image: linear-gradient(90deg, #000, #0000 23%, #0000 77%, #000); }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-flake { position: absolute; top: -20px; left: var(--flake-left); width: var(--flake-size, 4px); height: var(--flake-size, 4px); border-radius: 50%; background: #e6f2f3; opacity: 0; animation: station-snowfall var(--flake-duration, 23s) var(--flake-delay, -4s) linear infinite; }
+.seasonal-flake:nth-child(1) { --flake-left: 3%; --flake-duration: 25s; --flake-delay: -17s; }
+.seasonal-flake:nth-child(2) { --flake-left: 11%; --flake-size: 3px; --flake-duration: 31s; --flake-delay: -6s; }
+.seasonal-flake:nth-child(3) { --flake-left: 18%; --flake-size: 6px; --flake-duration: 28s; --flake-delay: -23s; }
+.seasonal-flake:nth-child(4) { --flake-left: 29%; --flake-size: 3px; --flake-duration: 26s; --flake-delay: -10s; }
+.seasonal-flake:nth-child(5) { --flake-left: 39%; --flake-duration: 32s; --flake-delay: -19s; }
+.seasonal-flake:nth-child(6) { --flake-left: 47%; --flake-size: 3px; --flake-duration: 30s; --flake-delay: -3s; }
+.seasonal-flake:nth-child(7) { --flake-left: 58%; --flake-size: 5px; --flake-duration: 27s; --flake-delay: -15s; }
+.seasonal-flake:nth-child(8) { --flake-left: 67%; --flake-size: 3px; --flake-duration: 33s; --flake-delay: -26s; }
+.seasonal-flake:nth-child(9) { --flake-left: 79%; --flake-duration: 28s; --flake-delay: -8s; }
+.seasonal-flake:nth-child(10) { --flake-left: 86%; --flake-size: 3px; --flake-duration: 24s; --flake-delay: -18s; }
+.seasonal-flake:nth-child(11) { --flake-left: 93%; --flake-size: 6px; --flake-duration: 30s; --flake-delay: -12s; }
+.seasonal-flake:nth-child(12) { --flake-left: 98%; --flake-size: 3px; --flake-duration: 26s; --flake-delay: -21s; }
+@keyframes station-snowfall { 0% { opacity: 0; transform: translate3d(-10px, -2vh, 0); } 12% { opacity: var(--flake-opacity, .42); } 85% { opacity: calc(var(--flake-opacity, .42) * .72); } 100% { opacity: 0; transform: translate3d(24px, 108vh, 0); } }
+html:is([data-theme="winter"], [data-theme="christmas"]) body:not([data-page-view="daily"]) .seasonal-flurries { visibility: hidden; }
+html:is([data-theme="winter"], [data-theme="christmas"]) body[data-seasonal-paused="true"] .seasonal-flake { animation-play-state: paused; }
+html:is([data-theme="winter"], [data-theme="christmas"]) body[data-seasonal-paused="true"] .seasonal-flurries { visibility: hidden; }
+
+/* Snow is normal-flow footer scenery. Its light ground carries dark, readable
+   legal links; no decorative layer can intercept their generous click targets. */
+.seasonal-village { display: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .app-footer { position: relative; width: 100%; max-width: none; padding: 32px 20px 22px; overflow: hidden; isolation: isolate; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-village { display: block; position: relative; height: 280px; margin-inline: -20px; }
+/* Repeat a seamless ridge at its illustrated aspect ratio. The snow stays at
+   the same elevation underneath the village, even on ultrawide displays. */
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-snowdrift { position: absolute; z-index: 0; inset-inline: 0; bottom: -100px; height: 244px; background: url("/assets/seasonal/footer-snowbank.svg") center top / auto 100% repeat-x; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-snowman { position: absolute; z-index: 1; right: max(25px, calc(50% - 430px)); bottom: -8px; width: 145px; height: 194px; background: url("/assets/seasonal/snowman.svg") center bottom / contain no-repeat; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house { appearance: none; position: absolute; z-index: 2; transform: translateY(34px); left: max(12px, calc(50% - 430px)); bottom: 0; width: 300px; height: 250px; margin: 0; padding: 0; border: 0; border-radius: 18px; color: #243c45; background: transparent; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house:focus-visible { outline: 2px solid var(--seasonal-warm); outline-offset: 5px; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-art { position: absolute; z-index: 2; left: 0; bottom: 0; width: 100%; height: 337.5px; background: url("/assets/seasonal/listening-hut.svg") center bottom / contain no-repeat; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-glow { position: absolute; z-index: 1; left: 49%; bottom: 26%; width: 28%; height: 35%; border-radius: 50%; background: radial-gradient(ellipse, #e9be6a66, #e9be6a00 70%); opacity: .6; pointer-events: none; transition: opacity .5s; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-ghost { position: absolute; z-index: 3; left: 62%; bottom: 21%; width: 100px; height: 100px; background-position: center; background-size: contain; background-repeat: no-repeat; pointer-events: none; opacity: 0; transform: translate(-50%, 14px) scale(.35); transform-origin: center bottom; transition: transform .65s cubic-bezier(.16,1,.3,1), opacity .3s ease; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-ghost:is([data-ghost="frost"], :not([data-ghost]):nth-last-child(3)) { --ghost-x: -95px; --ghost-y: -32px; --ghost-rotate: -9deg; background-image: url("/assets/seasonal/frost-ghost.svg"); }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-ghost:is([data-ghost="ember"], :not([data-ghost]):nth-last-child(2)) { --ghost-x: 0px; --ghost-y: -111px; --ghost-rotate: 4deg; background-image: url("/assets/seasonal/ember-ghost.svg"); transition-delay: .05s; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-ghost:is([data-ghost="holly"], :not([data-ghost]):nth-last-child(1)) { --ghost-x: 94px; --ghost-y: -30px; --ghost-rotate: 9deg; background-image: url("/assets/seasonal/holly-ghost.svg"); transition-delay: .1s; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house:is(:focus-visible, [aria-pressed="true"]) .seasonal-house-ghost { opacity: 1; transform: translate(calc(-50% + var(--ghost-x)), var(--ghost-y)) scale(1) rotate(var(--ghost-rotate)); }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house:is(:focus-visible, [aria-pressed="true"]) .seasonal-house-glow { opacity: 1; }
+@media (hover: hover) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house:hover .seasonal-house-ghost { opacity: 1; transform: translate(calc(-50% + var(--ghost-x)), var(--ghost-y)) scale(1) rotate(var(--ghost-rotate)); }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house:hover .seasonal-house-glow { opacity: 1; }
+}
+html:is([data-theme="winter"], [data-theme="christmas"]) .app-footer :is(.footer-links, .footer-copyright) { position: relative; z-index: 4; color: #344d57; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .app-footer .footer-links a { color: #2a434e; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .app-footer .footer-links a:is(:hover, :focus-visible) { color: #142e39; outline-color: #334e5b; }
+
+/* A single open, meandering sprig joins controls. It never encloses each icon.
+   Its transparent control cutouts keep the original 44px targets and glyphs clear. */
+html:is([data-theme="winter"], [data-theme="christmas"]) #game > .station-tools { position: relative; isolation: isolate; --rail-highlight: radial-gradient(circle, rgba(var(--seasonal-accent-rgb), .085), transparent 72%); }
+html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 36px); top: 22px; bottom: 22px; width: 72px; background: url("/assets/seasonal/rail-garland.svg") center top / 72px 128px repeat-y; opacity: .78; -webkit-mask: none; mask: none; pointer-events: none; transition: opacity .7s ease; }
+html[data-theme="winter"] .station-tools::before { filter: saturate(.45) brightness(1.15); opacity: .66; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools :is(.station-tool, .destination-link) { isolation: isolate; transition: color .35s ease, background .65s ease; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools :is(.station-tool, .destination-link)::after { content: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools .station-tool::before { transition: opacity .6s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+
+/* A few open sprigs settle between words, rather than repeating a cap over
+   every letter. Nothing enters the cipher, answer or feedback hit areas. */
+html:is([data-theme="winter"], [data-theme="christmas"]) .answer-input { position: relative; z-index: 1; text-shadow: 0 0 12px rgba(var(--seasonal-accent-rgb), .08); }
+html:is([data-theme="winter"], [data-theme="christmas"]) .puzzle-word { position: relative; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .puzzle-word:nth-child(3n + 1)::after { content: ""; position: absolute; left: calc(50% - 36px); bottom: -13px; width: 72px; height: 11px; background: url("/assets/seasonal/page-sprig.svg") center / contain no-repeat; opacity: .72; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .puzzle-word:nth-child(6n + 4)::after { transform: scaleX(-1); }
+html:is([data-theme="winter"], [data-theme="christmas"]) .signal-segment { width: 18px; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .signal-segment::before { inset: 3px 0 auto; width: 18px; height: 18px; border-radius: 0; background: currentColor; -webkit-mask: url("/assets/seasonal/snowflake.svg") center / contain no-repeat; mask: url("/assets/seasonal/snowflake.svg") center / contain no-repeat; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .signal-segment::after { display: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .signal-segment[data-spent="true"]::before { transform: translateY(5px) scale(.55); opacity: .38; }
+
+/* The adapter follows sampled waveform geometry and the presenter's live clip. */
+html:is([data-theme="winter"], [data-theme="christmas"]) [data-seasonal-chain="ready"] > .seasonal-light-chain { visibility: inherit; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .past-game-link[data-wave-enter] .seasonal-light-chain { animation: archive-wave-enter .75s cubic-bezier(.22,1,.36,1) both; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .past-game-link:is([data-waveform="loading"], [data-waveform="unavailable"]) .seasonal-light-chain { visibility: hidden; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .signal-wave[data-seasonal-chain="ready"] > :is(#signal-trace, #tutorial-trace, #signal-halo, #signal-ticks, #signal-point, .wave-baseline),
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.resolution-signal-band, .past-game-wave)[data-seasonal-chain="ready"] > :is(path, line) { visibility: hidden; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-light-wire { fill: none; stroke: var(--seasonal-wire); stroke-width: 1.15; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-light { --bulb-colour: #edc87a; --light-energy: .6; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-light[data-colour="ice"] { --bulb-colour: #c1e5ed; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-light[data-colour="red"] { --bulb-colour: #c28a8a; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-light[data-colour="green"] { --bulb-colour: #a7c69c; }
+/* Each SVG use instance inherits the colour and energy of its individual bulb. */
+.seasonal-light-aura { fill: var(--bulb-colour); opacity: calc(.06 + var(--light-energy) * .13); filter: blur(2px); }
+.seasonal-light-cap { fill: #607a6c; stroke: #203d36; stroke-width: .45; }
+.seasonal-light-bulb { fill: var(--bulb-colour); stroke: var(--bulb-colour); stroke-width: .5; opacity: calc(.58 + var(--light-energy) * .42); }
+.seasonal-light-shine { fill: #fff9e9; opacity: calc(.3 + var(--light-energy) * .45); }
+
+/* The same fine, open linework follows players through the header and utility
+   pages. Decorations use existing whitespace and never add another container. */
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.active-destination .destination-link, .guide-nav-title, .wordmark-signal) { position: relative; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .app-header nav { gap: 24px; }
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.active-destination .destination-link, .guide-nav-title)::after { content: ""; position: absolute; left: calc(50% - 66px); bottom: -17px; width: 132px; height: 16px; background: url("/assets/seasonal/page-sprig.svg") center / contain no-repeat; opacity: .85; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .wordmark-signal::after { content: ""; position: absolute; right: -14px; top: 3px; width: 9px; height: 9px; background: var(--accent); -webkit-mask: url("/assets/seasonal/snowflake.svg") center / contain no-repeat; mask: url("/assets/seasonal/snowflake.svg") center / contain no-repeat; }
+html:is([data-theme="winter"], [data-theme="christmas"]) #game .utility-view { background: transparent; }
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.hint-option, .station-setting-row, .profile-data-actions, .profile-totals) { position: relative; border-color: transparent; }
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.hint-option:not(:last-child), .station-setting-row)::after { content: ""; position: absolute; left: 0; bottom: -8px; width: 144px; height: 18px; background: url("/assets/seasonal/page-sprig.svg") left center / contain no-repeat; opacity: .7; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) #settings-dialog :is(.station-setting-row, .station-menu-action) { border-bottom-color: transparent; }
+html:is([data-theme="winter"], [data-theme="christmas"]) #settings-dialog .station-menu-action { background-image: linear-gradient(90deg, rgba(var(--seasonal-accent-rgb), .14), transparent 82%); background-position: left bottom; background-repeat: no-repeat; background-size: 100% 1px; }
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.profile-data-actions, .profile-totals)::before { content: ""; position: absolute; left: 0; top: -9px; width: 160px; height: 20px; background: url("/assets/seasonal/page-sprig.svg") left center / contain no-repeat; opacity: .7; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.view-eyebrow, .tutorial-step)::before { content: ""; display: inline-block; width: 25px; height: 16px; margin-right: 9px; vertical-align: -4px; background: url("/assets/seasonal/section-sprig.svg") center / contain no-repeat; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .account-field input { background: linear-gradient(transparent 65%, rgba(var(--seasonal-accent-rgb), .025)); transition: border-color .35s ease, box-shadow .35s ease, background .45s ease; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .profile-avatar { position: relative; outline: none; box-shadow: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.profile-avatar, .account-name-avatar)::after { content: ""; position: absolute; width: 44px; height: 28px; right: -17px; bottom: -4px; background: url("/assets/seasonal/section-sprig.svg") center / contain no-repeat; transform: rotate(-18deg); pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .account-name-avatar { position: relative; }
+html:is([data-theme="winter"], [data-theme="christmas"]) #game .community-table th { color: var(--accent); border-bottom: 1px solid rgba(var(--seasonal-accent-rgb), .18); }
+html:is([data-theme="winter"], [data-theme="christmas"]) #game .community-row td { border-color: rgba(var(--seasonal-accent-rgb), .12); }
+html:is([data-theme="winter"], [data-theme="christmas"]) #game .community-row[data-you="true"] { background: linear-gradient(90deg, rgba(var(--seasonal-accent-rgb), .06), transparent); }
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.community-empty, .tutorial-step-copy, .results-invite) { position: relative; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .community-empty::after { content: ""; display: block; width: 132px; height: 17px; margin: 23px auto 0; background: url("/assets/seasonal/page-sprig.svg") center / contain no-repeat; opacity: .7; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .results-invite::before { content: ""; display: block; width: 132px; height: 17px; margin: -15px auto 20px; background: url("/assets/seasonal/page-sprig.svg") center / contain no-repeat; opacity: .7; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) #game-assistance .clue { position: relative; padding-top: 17px; }
+html:is([data-theme="winter"], [data-theme="christmas"]) #game-assistance .clue::before { content: ""; position: absolute; left: calc(50% - 55px); top: -9px; width: 110px; height: 14px; background: url("/assets/seasonal/page-sprig.svg") center / contain no-repeat; opacity: .65; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .letter-hint { position: relative; border-color: transparent; border-radius: 0; background: transparent; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .letter-hint::after { content: ""; position: absolute; right: -19px; bottom: 1px; width: 27px; height: 18px; background: url("/assets/seasonal/section-sprig.svg") center / contain no-repeat; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .toast { position: relative; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .toast::before { content: ""; position: absolute; right: 36px; top: -12px; width: 66px; height: 25px; background: url("/assets/seasonal/page-sprig.svg") center / contain no-repeat; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .past-game-link { position: relative; border: 1px solid transparent; border-radius: 0; background: radial-gradient(ellipse at 50% 65%, rgba(var(--seasonal-accent-rgb), .035), transparent 68%); box-shadow: none; transition: color .4s ease, background .6s ease; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .past-game-link::after { content: ""; position: absolute; left: calc(50% - 49px); bottom: 7px; width: 98px; height: 14px; background: url("/assets/seasonal/page-sprig.svg") center / contain no-repeat; opacity: .5; transition: opacity .5s ease; pointer-events: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .past-game-link:nth-child(even)::after { transform: scaleX(-1); }
+html:is([data-theme="winter"], [data-theme="christmas"]) .past-game-link:is(:hover, :focus-visible, [aria-current="page"]) { border-color: transparent; background-color: rgba(var(--seasonal-accent-rgb), .025); box-shadow: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .past-game-link:is(:hover, :focus-visible, [aria-current="page"])::after { opacity: 1; }
+html:is([data-theme="winter"], [data-theme="christmas"]) .past-game-number { border: 0; border-radius: 0; padding: 4px 0 4px .2em; background: transparent; color: var(--accent); }
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.puzzle-word, .active-destination .destination-link, .guide-nav-title, .hint-option, .station-setting-row, .profile-avatar, .account-name-avatar, .community-empty, .letter-hint, .past-game-link)::after,
+html:is([data-theme="winter"], [data-theme="christmas"]) :is(.profile-data-actions, .profile-totals, .view-eyebrow, .tutorial-step, .results-invite, .toast)::before,
+html:is([data-theme="winter"], [data-theme="christmas"]) #game-assistance .clue::before { filter: var(--seasonal-foliage-filter); }
+
+/* Each option wears its own world, even when the current theme is Original. */
+.theme-setting-row .station-select-options { padding: 7px; }
+.theme-setting-row .station-select-option[data-value] { --option-accent: #dab675; margin: 4px 0; padding: 16px 35px 16px 40px; border: 1px solid transparent; border-radius: 3px 11px; color: #f1eddf; background-color: #141917; }
+.theme-setting-row .station-select-option[data-value]::before { content: ""; position: absolute; left: 14px; top: calc(50% - 7px); width: 14px; height: 14px; background: var(--option-accent); -webkit-mask: url("/assets/icons/today-wave.svg") center / contain no-repeat; mask: url("/assets/icons/today-wave.svg") center / contain no-repeat; }
+.theme-setting-row .station-select-option[data-value="seasonal"] { --option-accent: #dfd9af; background: linear-gradient(115deg, #14251f, #182d3f); }
+.theme-setting-row .station-select-option[data-value="winter"] { --option-accent: #b8d9e8; color: #f2f5f1; background: #14263a url("/assets/seasonal/winter-frost.svg") right top / 94px no-repeat; }
+.theme-setting-row .station-select-option[data-value="winter"]::before { -webkit-mask-image: url("/assets/seasonal/snowflake.svg"); mask-image: url("/assets/seasonal/snowflake.svg"); }
+.theme-setting-row .station-select-option[data-value="christmas"] { --option-accent: #e2be79; color: #f3eedf; background: #193226 url("/assets/seasonal/christmas-garland.svg") right -24px top -1px / 125px no-repeat; }
+.theme-setting-row .station-select-option[data-value="christmas"]::before { -webkit-mask-image: url("/assets/seasonal/wreath-ring.svg"); mask-image: url("/assets/seasonal/wreath-ring.svg"); }
+.theme-setting-row .station-select-option[data-value][data-selected="true"] { color: var(--option-accent); border-color: #ffffff20; }
+.theme-setting-row .station-select-option[data-value][data-active="true"] { color: var(--option-accent); outline: 1px solid var(--option-accent); outline-offset: -1px; }
+
+@media (max-width: 760px) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-village { height: 245px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house { left: 8px; width: 250px; height: 220px; transform: translateY(28px); }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-art { height: 281.25px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-snowman { right: 20px; width: 125px; height: 167px; }
+}
+@media (max-width: 620px) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) :is(.seasonal-corner-left, .seasonal-corner-right) { width: 116px; height: 116px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .app-footer { padding-top: 26px; padding-bottom: max(22px, env(safe-area-inset-bottom, 0px)); }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-village { height: 180px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house { left: max(5px, calc(50% - 190px)); width: 200px; height: 176px; transform: translateY(23px); }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-art { height: 225px; }
+  /* Anchor the painted feet, not the SVG's transparent lower margin. */
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-snowman { right: max(10px, calc(50% - 185px)); bottom: 0; width: 104px; height: 139px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-ghost { width: 82px; height: 82px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-ghost:is([data-ghost="frost"], :not([data-ghost]):nth-last-child(3)) { --ghost-x: -60px; --ghost-y: -25px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-ghost:is([data-ghost="ember"], :not([data-ghost]):nth-last-child(2)) { --ghost-y: -90px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-ghost:is([data-ghost="holly"], :not([data-ghost]):nth-last-child(1)) { --ghost-x: 63px; --ghost-y: -25px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools::before { left: 22px; right: 22px; top: -14px; bottom: auto; width: auto; height: 72px; background-image: url("/assets/seasonal/rail-garland-horizontal.svg"); background-position: left center; background-size: 104px 72px; background-repeat: repeat-x; -webkit-mask: none; mask: none; }
+
+}
+@media (max-width: 354px) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools[data-profile="true"]::after { content: ""; position: absolute; z-index: -1; left: 22px; right: 22px; bottom: -14px; height: 72px; background: url("/assets/seasonal/rail-garland-horizontal.svg") left center / 104px 72px repeat-x; opacity: .7; pointer-events: none; -webkit-mask: none; mask: none; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house { width: 190px; transform: translateY(22px); }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-house-art { height: 213.75px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-snowman { width: 88px; height: 118px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-flake { display: none; animation: none; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) :is(.seasonal-house-ghost, .seasonal-house-glow, .signal-segment) { transition: none; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .signal-segment::before { transition: none; }
+}
+html:is([data-theme="winter"], [data-theme="christmas"]) body[data-motion="reduced"] .seasonal-flake { display: none; animation: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) body[data-motion="reduced"] :is(.seasonal-house-ghost, .seasonal-house-glow, .signal-segment) { transition: none; }
+html:is([data-theme="winter"], [data-theme="christmas"]) body[data-motion="reduced"] .signal-segment::before { transition: none; }
+@media (forced-colors: active) {
+  .seasonal-village, .seasonal-flurries { display: none !important; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .app-footer { padding-top: 12px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .app-footer :is(.footer-links a, .footer-copyright) { color: CanvasText; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools::before,
+  html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools::after,
+  html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools :is(.station-tool, .destination-link)::after { display: none; }
+}
+@media print { .seasonal-village, .seasonal-scene { display: none !important; } }
+
+/* Daily reserves a modest footer; the large hut lives in peripheral free space.
+   Utilities and phones retain their natural-flow village and field clearance. */
+@media (min-width: 761px) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) body[data-page-view="daily"] .seasonal-village { height: 140px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) body[data-page-view="daily"] .app-footer { overflow-x: clip; overflow-y: visible; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) body[data-page-view="daily"] .seasonal-house { left: max(0px, calc(50% - 636px)); }
+}
+@media (min-width: 761px) and (max-width: 1099px) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) body[data-page-view="daily"] .seasonal-house { left: 14px; width: 160px; height: 100px; transform: translateY(18px); }
+  html:is([data-theme="winter"], [data-theme="christmas"]) body[data-page-view="daily"] .seasonal-house-art { height: 180px; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) body[data-page-view="daily"] .seasonal-snowman { width: 110px; height: 147px; }
+}
+/* Three recognisable crystals accompany the smaller, quieter drifting specks. */
+html:is([data-theme="winter"], [data-theme="christmas"]) .seasonal-flake:is(:nth-child(3), :nth-child(7), :nth-child(11)) { --flake-size: 13px; --flake-opacity: .24; border-radius: 0; -webkit-mask: url("/assets/seasonal/snowflake.svg") center / contain no-repeat; mask: url("/assets/seasonal/snowflake.svg") center / contain no-repeat; }
+.seasonal-flake:nth-child(3) { --flake-left: 7%; }
+.seasonal-flake:nth-child(7) { --flake-left: 84%; }
+
+/* Navigation motion remains optional, including its gentler active marker. */
+html:is([data-theme="winter"], [data-theme="christmas"]) body[data-motion="reduced"] .station-tools :is(.station-tool, .destination-link),
+html:is([data-theme="winter"], [data-theme="christmas"]) body[data-motion="reduced"] .station-tools .station-tool::before { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools :is(.station-tool, .destination-link),
+  html:is([data-theme="winter"], [data-theme="christmas"]) .station-tools .station-tool::before { transition: none; }
+}
+
+/* Static artwork stays static when motion is reduced, and high-contrast users
+   keep the original native focus boundaries without decorative paint. */
+html:is([data-theme="winter"], [data-theme="christmas"]) body[data-motion="reduced"] :is(.account-field input, .past-game-link),
+html:is([data-theme="winter"], [data-theme="christmas"]) body[data-motion="reduced"] .past-game-link::after { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) :is(.account-field input, .past-game-link),
+  html:is([data-theme="winter"], [data-theme="christmas"]) .past-game-link::after { transition: none; }
+}
+@media (forced-colors: active) {
+  html:is([data-theme="winter"], [data-theme="christmas"]) :is(.puzzle-word, .active-destination .destination-link, .guide-nav-title, .hint-option, .station-setting-row, .profile-avatar, .account-name-avatar, .community-empty, .letter-hint, .past-game-link)::after,
+  html:is([data-theme="winter"], [data-theme="christmas"]) :is(.profile-data-actions, .profile-totals, .view-eyebrow, .tutorial-step, .results-invite, .toast)::before,
+  html:is([data-theme="winter"], [data-theme="christmas"]) #game-assistance .clue::before { display: none; }
+  html:is([data-theme="winter"], [data-theme="christmas"]) :is(.past-game-link, .button.primary, .account-field input, .station-menu-action),
+  .theme-setting-row .station-select-option[data-value] { background-image: none; box-shadow: none; }
+}
+
+/* All Hallows' relay, printed in copper, plum and pale phosphor. The trace is
+   the receiver's own clipped path. The illustration and spirits are local ink. */
+.signal-pigments { position: absolute; pointer-events: none; }
+.theme-setting-row .station-select-option[data-value="halloween"] {
+  --option-accent: #efb17b;
+  color: #f4e9d9;
+  background: #211c28 url("/assets/seasonal/nocturne-corner.svg") right top / 76px auto no-repeat;
+}
+.theme-setting-row .station-select-option[data-value="halloween"]::before {
+  -webkit-mask-image: url("/assets/seasonal/bat-mark.svg");
+  mask-image: url("/assets/seasonal/bat-mark.svg");
+}
+html[data-theme="halloween"] :is(.active-destination .destination-link, .guide-nav-title) { position: relative; }
+html[data-theme="halloween"] .app-header nav { gap: 21px; }
+html[data-theme="halloween"] .active-destination .destination-link::after,
+html[data-theme="halloween"] .guide-nav-title::after {
+  content: ""; position: absolute; left: calc(50% - 67px); bottom: -15px; width: 134px; height: 15px;
+  background: url("/assets/seasonal/ouija-dial.svg") center / contain no-repeat; pointer-events: none;
+}
+html[data-theme="halloween"] :is(.signal-wave, .resolution-signal-band, .past-game-wave) { color: #d7b3d5; }
+html[data-theme="halloween"] :is(#signal-trace, #tutorial-trace, .past-game-trace, .resolution-signal-band > path) { stroke: url("#halloween-phosphor") #d9b4ca; }
+html[data-theme="halloween"] #signal-point { r: 15px; fill: url("#halloween-wisp") #ffe3bc; filter: none; }
+html[data-theme="halloween"] #solved-message::after {
+  content: ""; display: block; width: 142px; height: 24px; margin: 12px auto 0;
+  background: url("/assets/seasonal/after-signal.svg") center / contain no-repeat;
+}
+html[data-theme="halloween"] .signal-segment { width: 20px; }
+html[data-theme="halloween"] .signal-segment::before {
+  inset: 2px 0 auto; width: 20px; height: 18px; border-radius: 0; background: currentColor;
+  -webkit-mask: url("/assets/seasonal/bat-mark.svg") center / contain no-repeat;
+  mask: url("/assets/seasonal/bat-mark.svg") center / contain no-repeat;
+}
+html[data-theme="halloween"] .signal-segment::after { display: none; }
+html[data-theme="halloween"] .signal-segment[data-spent="true"]::before { opacity: .62; transform: translateY(2px) scale(.65); }
+html[data-theme="halloween"] .station-tools {
+  position: relative;
+}
+html[data-theme="halloween"] .station-tools::before {
+  content: ""; position: absolute; top: 20px; bottom: 20px; width: 27px; left: -20px; opacity: .85;
+  background: url("/assets/seasonal/relay-thread.svg") center / 27px 100% no-repeat; pointer-events: none;
+}
+html[data-theme="halloween"] .station-tools :is(.station-tool, .destination-link)[data-active="true"],
+html[data-theme="halloween"] .station-tools .station-tool[aria-expanded="true"] {
+  color: var(--accent); background-color: #3b2931;
+}
+/* Each unit is one coordinate in the illustrated graveyard. The hilltop button
+   and its three apparitions occupy the same coordinates at every viewport. */
+@media (forced-colors: none) {
+  html[data-theme="halloween"] .hint-option {
+    position: relative; padding-inline-start: clamp(46px, 9vw, 64px);
+    border-image: linear-gradient(90deg, #795b69, #433343 64%, transparent) 1;
+  }
+  html[data-theme="halloween"] .hint-option::before {
+    content: ""; position: absolute; inset-inline-start: 0; top: 25px; width: clamp(33px, 7vw, 43px); height: 49px;
+    background: url("/assets/seasonal/votive.svg") center top / contain no-repeat; pointer-events: none;
+  }
+  html[data-theme="halloween"] .hint-option:first-child::before { top: 0; background-image: url("/assets/seasonal/planchette.svg"); }
+  html[data-theme="halloween"] #game-assistance .clue strong::before {
+    content: ""; display: block; width: 27px; height: 30px; margin: 0 auto 7px;
+    background: url("/assets/seasonal/planchette.svg") center / contain no-repeat;
+  }
+  html[data-theme="halloween"] #game-assistance .letter-hint { border-color: #80606e; background: linear-gradient(115deg,#342832,#211d29); }
+  html[data-theme="halloween"] .letter-cell.is-current .cipher-character::before {
+    content: ""; display: inline-block; width: 4px; height: 4px; margin-inline: -8px 4px; vertical-align: .23em;
+    transform: rotate(45deg); background: var(--accent);
+  }
+  html[data-theme="halloween"] .station-tools :is(.station-tool,.destination-link):is([aria-expanded="true"],[data-active="true"],.is-active) {
+    background: radial-gradient(ellipse at 50% 75%, #483141, #2b2331 70%); box-shadow: inset 0 0 0 1px #79596c;
+  }
+  html[data-theme="halloween"] :is(.tutorial-step, .view-eyebrow)::before {
+    content: ""; display: inline-block; width: 13px; height: 9px; margin-inline-end: 7px; vertical-align: 0;
+    background: url("/assets/seasonal/bat-mark.svg") center / contain no-repeat;
+  }
+  html[data-theme="halloween"] #settings-dialog :is(.station-setting-row,.station-menu-action),
+  html[data-theme="halloween"] :is(.profile-data-actions, .profile-totals) {
+    border-image: linear-gradient(90deg, #785b69, #483848 65%, transparent) 1;
+  }
+  html[data-theme="halloween"] .station-setting-row input:checked::before {
+    background: radial-gradient(circle at 68% 28%, #f0b686 0 37%, transparent 41%), #3a293c;
+  }
+  html[data-theme="halloween"] #game .community-row[data-you="true"] {
+    background: linear-gradient(90deg, #3c2b37, transparent 90%);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-theme="halloween"] body:not([data-motion="reduced"]) .station-tools .station-icon,
+  html[data-theme="halloween"] body:not([data-motion="reduced"]) .hint-option::before { transition: transform 150ms ease-out; }
+  html[data-theme="halloween"] body:not([data-motion="reduced"]) .station-tool:enabled:hover .station-icon,
+  html[data-theme="halloween"] body:not([data-motion="reduced"]) .station-tool[href]:hover .station-icon { transform: translateY(-2px); }
+  html[data-theme="halloween"] body:not([data-motion="reduced"]) .hint-option:is(:focus-within,:hover)::before { transform: translateY(-2px) rotate(-3deg); }
+}
+html[data-theme="halloween"] .app-footer {
+  --grave-unit: clamp(.75px, .09vw, 1.18px);
+  --grave-height: calc(252 * var(--grave-unit));
+  position: relative; width: 100%; max-width: none; padding-top: 0; padding-inline: 0;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent calc(var(--grave-height) - 2px), #16141c var(--grave-height));
+}
+html[data-theme="halloween"] .seasonal-village {
+  display: block; position: relative; isolation: isolate; overflow: hidden;
+  width: 100%; height: var(--grave-height); margin: 0;
+  background: url("/assets/seasonal/churchyard-horizon.svg") center bottom / calc(1000 * var(--grave-unit)) var(--grave-height) repeat-x;
+}
+html[data-theme="halloween"] .seasonal-village::before {
+  content: ""; position: absolute; left: 25%; bottom: 0;
+  width: calc(1000 * var(--grave-unit)); height: var(--grave-height); transform: translateX(-22%);
+  background: url("/assets/seasonal/night-listener.svg") center bottom / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 93%, transparent);
+  pointer-events: none;
+}
+html[data-theme="halloween"] .seasonal-house {
+  --haunt-visibility: 0; --lamp-opacity: 0;
+  appearance: none; position: absolute; left: calc(25% - 58 * var(--grave-unit)); bottom: calc(85 * var(--grave-unit));
+  width: calc(116 * var(--grave-unit)); height: calc(135 * var(--grave-unit)); padding: 0;
+  border: 0; border-radius: 40% 34% 12% 5%; background: transparent; color: var(--accent);
+  cursor: pointer; touch-action: manipulation;
+}
+html[data-theme="halloween"] .seasonal-house:focus-visible { outline: 2px dashed currentColor; outline-offset: 4px; }
+html[data-theme="halloween"] .seasonal-house:is(:focus-visible, [aria-pressed="true"]) {
+  --haunt-visibility: 1; --lamp-opacity: 1; --breath-shift: 0%;
+}
+@media (hover: hover) {
+  html[data-theme="halloween"] .seasonal-house:hover {
+    --haunt-visibility: 1; --lamp-opacity: 1; --breath-shift: 0%;
+  }
+}
+html[data-theme="halloween"] .seasonal-house-glow {
+  position: absolute; inset: 7% -12% -5% -14%; border-radius: 48%; pointer-events: none;
+  background: radial-gradient(ellipse at 66% 35%, #ffd29e50, transparent 19%),
+    radial-gradient(ellipse at 32% 77%, #f4aa702b, transparent 33%);
+  opacity: var(--lamp-opacity); transition: opacity .38s ease;
+}
+html[data-theme="halloween"] .seasonal-house-art {
+  position: absolute; left: 48%; bottom: -52%; width: 185%; height: 29%;
+  background: url("/assets/seasonal/grave-mist.svg") center / contain no-repeat; pointer-events: none;
+  opacity: var(--haunt-visibility); transform: translateX(var(--breath-shift, -7%));
+  transition: opacity .42s ease, transform .68s cubic-bezier(.2,.6,.3,1);
+}
+html[data-theme="halloween"] .seasonal-house-ghost {
+  position: absolute; width: var(--spirit-width); aspect-ratio: 50 / 60; pointer-events: none;
+  background: url("/assets/seasonal/attic-spirit.svg") var(--spirit-slice) center / 300% 100% no-repeat;
+  opacity: var(--haunt-visibility); transform-origin: 48% 80%;
+  transform: translateY(4px) scale(.7);
+  transition: transform .42s cubic-bezier(.2,.65,.2,1), opacity .26s ease;
+}
+html[data-theme="halloween"] .seasonal-house-ghost[data-ghost="frost"] {
+  --spirit-width: clamp(24px, 30 * var(--grave-unit), 35px); --spirit-slice: left;
+  --haunt-exit: translate(-85%, -42%) rotate(-8deg); left: 21%; bottom: 12%;
+}
+html[data-theme="halloween"] .seasonal-house-ghost[data-ghost="ember"] {
+  --spirit-width: clamp(23px, 27 * var(--grave-unit), 32px); --spirit-slice: center;
+  --haunt-exit: translate(-58%, -56%) rotate(-5deg); left: 60%; bottom: 53%;
+}
+html[data-theme="halloween"] .seasonal-house-ghost[data-ghost="holly"] {
+  --spirit-width: clamp(25px, 32 * var(--grave-unit), 38px); --spirit-slice: right;
+  --haunt-exit: translate(62%, -42%) rotate(6deg); left: 68%; bottom: 20%;
+}
+html[data-theme="halloween"] .seasonal-house:is(:focus-visible, [aria-pressed="true"]) .seasonal-house-ghost {
+  transform: var(--haunt-exit);
+}
+@media (hover: hover) {
+  html[data-theme="halloween"] .seasonal-house:hover .seasonal-house-ghost { transform: var(--haunt-exit); }
+}
+@media (max-width: 620px) {
+  html[data-theme="halloween"] .station-tools::before {
+    inset: auto 14px -8px; width: auto; height: 14px;
+    background: url("/assets/seasonal/relay-thread-horizontal.svg") center / 100% 14px no-repeat;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="halloween"] :is(.seasonal-house-ghost, .seasonal-house-glow, .seasonal-house-art, .signal-segment),
+  html[data-theme="halloween"] .signal-segment::before { transition: none; }
+}
+html[data-theme="halloween"] body[data-motion="reduced"] :is(.seasonal-house-ghost, .seasonal-house-glow, .seasonal-house-art, .signal-segment),
+html[data-theme="halloween"] body[data-motion="reduced"] .signal-segment::before { transition: none; }
+@media (forced-colors: active) {
+  html[data-theme="halloween"] :is(.seasonal-scene, .seasonal-village),
+  html[data-theme="halloween"] .active-destination .destination-link::after,
+  html[data-theme="halloween"] .guide-nav-title::after,
+  html[data-theme="halloween"] #solved-message::after,
+  html[data-theme="halloween"] .station-tools::before { display: none; }
+  html[data-theme="halloween"] :is(#signal-trace, #tutorial-trace, .past-game-trace, .resolution-signal-band > path) { stroke: CanvasText; }
+  html[data-theme="halloween"] #signal-point { r: 3px; fill: CanvasText; }
+  .theme-setting-row .station-select-option[data-value="halloween"] { background-image: none; }
+  html[data-theme="halloween"] .signal-segment::before { forced-color-adjust: none; background: CanvasText; }
+}

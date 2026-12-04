@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "outDir": "dist",
+    "rootDir": "..",
+    "strict": true,
+    "declaration": false,
+    "esModuleInterop": false,
+    "allowSyntheticDefaultImports": true,
+    "noEmitOnError": true,
+    "types": [],
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["src/**/*.ts", "../src/audio/**/*.ts"]
+}
